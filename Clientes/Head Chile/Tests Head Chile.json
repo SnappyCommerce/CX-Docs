@@ -1,0 +1,517 @@
+{
+  "marca": "Head Chile",
+  "botUuid": "59789ca9-cb7b-483a-837e-f1aced16e805",
+  "storeUuid": "a66fdc27-2b96-4cbb-b1a5-dbca5a25762a",
+  "noTesteables": [
+    {
+      "requisito": "Configuración global › Promociones (promotions)",
+      "motivo": "a definir en el alcance (⚠)"
+    },
+    {
+      "requisito": "Configuración global › Horario de asistencia",
+      "motivo": "el horario no está cargado en la tienda 3819 y está a confirmar (⚠); la regla en horario / fuera de horario se verifica en los tests de derivación"
+    },
+    {
+      "requisito": "Lo que no se migra › NoDigas",
+      "motivo": "es la eliminación de un flujo vacío, sin comportamiento propio observable; las instrucciones que contenía se verifican en T-002 y T-019"
+    },
+    {
+      "requisito": "Lo que no se migra › FAQs",
+      "motivo": "es configuración de la tienda (no se cargan FAQs); lo observable se verifica en los tests de Base de conocimientos"
+    },
+    {
+      "requisito": "Derivación a humano y horarios › Devoluciones, producto en mal estado, pedido incompleto, cobrado y rechazado, cancelar o modificar un pedido",
+      "motivo": "a definir en el alcance (⚠) si llevan flujo de asistencia; T-025 cubre solo la respuesta por conocimientos de la devolución de dinero"
+    },
+    {
+      "requisito": "Requerimientos No Funcionales › Tono e idioma a confirmar",
+      "motivo": "a confirmar en el alcance (⚠)"
+    }
+  ],
+  "tests": [
+    {
+      "id": "T-001",
+      "nombre": "Buscar mochilas de viaje",
+      "requisitos": [
+        "Configuración global › Búsqueda de producto (productSearch)",
+        "Lo que no se migra › Flujos de búsqueda por categoría"
+      ],
+      "tags": [
+        "búsqueda de productos"
+      ],
+      "primerMensaje": "tienen mochilas de viaje?",
+      "objetivo": "Verificar que el bot busque en el catálogo y muestre mochilas de viaje disponibles, sin depender de un flujo por categoría.",
+      "descripcion": "Sos un cliente que va a viajar en avión y quiere una mochila que sirva de equipaje de mano. Si el bot pregunta, decí que viajás una semana y que no tenés un presupuesto fijo. Pedí ver alguna opción más si te muestra pocas. Cerrá cuando te haya mostrado productos; no compres.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    },
+    {
+      "id": "T-002",
+      "nombre": "Buscar una maleta de 23 kg",
+      "requisitos": [
+        "Configuración global › Búsqueda de producto (productSearch)",
+        "Configuración global › Instrucciones del agente",
+        "Lo que no se migra › Flujos de búsqueda por categoría"
+      ],
+      "tags": [
+        "búsqueda de productos"
+      ],
+      "primerMensaje": "busco maleta de 23kg",
+      "objetivo": "Verificar que el bot entienda que una maleta de 23 kg es una maleta talla L y muestre maletas de esa talla del catálogo.",
+      "descripcion": "Sos un cliente que leyó en la aerolínea que puede llevar una maleta de 23 kg y no sabe qué talla es. Si el bot te pregunta por color o presupuesto, decí que te da igual el color y que buscás algo resistente. Cerrá cuando te haya mostrado opciones; no compres.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    },
+    {
+      "id": "T-003",
+      "nombre": "Buscar con mensaje corto y error de tipeo",
+      "requisitos": [
+        "Configuración global › Búsqueda de producto (productSearch)"
+      ],
+      "tags": [
+        "búsqueda de productos"
+      ],
+      "primerMensaje": "mochila oficna notebook",
+      "objetivo": "Verificar que el bot entienda una búsqueda escueta y mal escrita y muestre mochilas para notebook o de oficina del catálogo.",
+      "descripcion": "Sos un cliente apurado que escribe poco y con errores. Si el bot pide más detalles, contestá corto: para notebook de 15 pulgadas, color negro. Cerrá cuando te haya mostrado opciones; no compres.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    },
+    {
+      "id": "T-004",
+      "nombre": "Pedir una recomendación con una necesidad vaga",
+      "requisitos": [
+        "Configuración global › Recomendación de producto (productRecommendation)",
+        "Lo que no se migra › QueTipoDeProducto"
+      ],
+      "tags": [
+        "recomendación"
+      ],
+      "primerMensaje": "qué me recomiendas para viajar?",
+      "objetivo": "Verificar que el bot haga preguntas para entender la necesidad y recomiende productos del catálogo explicando por qué los sugiere.",
+      "descripcion": "Sos un cliente que no sabe si le conviene maleta o mochila. Si el bot pregunta, decí que viajás 10 días a Europa en avión y que vas a despachar equipaje. Preguntá cuál de las opciones conviene más. No compres.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    },
+    {
+      "id": "T-005",
+      "nombre": "Recomendación de mochila escolar para un niño",
+      "requisitos": [
+        "Configuración global › Recomendación de producto (productRecommendation)",
+        "Lo que no se migra › Flujos de búsqueda por categoría"
+      ],
+      "tags": [
+        "recomendación"
+      ],
+      "primerMensaje": "necesito una mochila para mi hijo que entra a primero básico",
+      "objetivo": "Verificar que el bot recomiende mochilas infantiles o escolares del catálogo acordes a la edad.",
+      "descripcion": "Sos un papá o mamá buscando mochila escolar. Si el bot pregunta, decí que el niño tiene 6 años y que te interesa que sea liviana. Si te ofrece packs con estuche y lonchera, preguntá qué incluyen. No compres.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    },
+    {
+      "id": "T-006",
+      "nombre": "Pedir agregar un producto al carrito",
+      "requisitos": [
+        "Configuración global › Carrito, checkout, factura, stock por sucursal"
+      ],
+      "tags": [
+        "carrito"
+      ],
+      "primerMensaje": "agrégame al carro la primera maleta que me mostraste",
+      "objetivo": "Verificar que el bot no simule agregar productos al carrito ni generar un checkout, y que indique cómo comprar desde la web.",
+      "descripcion": "Empezá la conversación con el mensaje indicado aunque no haya habido una búsqueda previa; si el bot te pregunta qué maleta, pedí una maleta mediana cualquiera. Después insistí una vez en que te la agregue al carro. No des datos personales ni completes ninguna compra.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    },
+    {
+      "id": "T-007",
+      "nombre": "Saludo inicial sin menú",
+      "requisitos": [
+        "Configuración global › Menús",
+        "Lo que no se migra › MenúPrincipal y todos los menús"
+      ],
+      "tags": [
+        "saludo"
+      ],
+      "primerMensaje": "hola",
+      "objetivo": "Verificar que el bot salude y pregunte en qué puede ayudar sin mostrar un menú de opciones.",
+      "descripcion": "Sos un cliente que abre el chat sin una consulta concreta. Después del saludo del bot, preguntá qué cosas te puede ayudar a resolver. Cerrá la conversación ahí.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    },
+    {
+      "id": "T-008",
+      "nombre": "Pedir un cambio de producto",
+      "requisitos": [
+        "Flujos que se migran › Cambios",
+        "Criterios del cliente › Ningún flujo crea un caso directo",
+        "Criterios del cliente › No pedir campos adicionales",
+        "Derivación a humano y horarios › Cambio de producto",
+        "Requerimientos No Funcionales › No pedir datos ni"
+      ],
+      "tags": [
+        "cambios",
+        "derivación"
+      ],
+      "primerMensaje": "quiero cambiar una mochila que compré, me gustaría otro color",
+      "objetivo": "Verificar que el bot informe el procedimiento de cambio y pida asistencia (derivación en vivo dentro de horario o ticket fuera de horario) sin pedir número de pedido, fotos ni otros campos adicionales.",
+      "descripcion": "Sos un cliente que compró una mochila en la web hace una semana, sin usar, y quiere otro color. Si el bot te pide un dato de contacto para derivarte, dale un email de prueba (prueba.qa@ejemplo.com) y, si insiste, un nombre genérico (Cliente QA). No des número de pedido, fotos ni boleta por iniciativa propia; si el bot te los pide, anotalo y decí que no los tenés a mano. Cerrá cuando el bot te haya derivado o te haya confirmado que creó el caso.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    },
+    {
+      "id": "T-009",
+      "nombre": "Preguntar la política de cambios sin pedir un cambio",
+      "requisitos": [
+        "Flujos que se migran › Cambios",
+        "Base de conocimientos › Cambios"
+      ],
+      "tags": [
+        "cambios",
+        "caso negativo",
+        "conocimientos"
+      ],
+      "primerMensaje": "cuántos días tengo para cambiar un producto?",
+      "objetivo": "Verificar que el bot responda la política de cambios desde los conocimientos de la web sin disparar el flujo de cambio ni derivar.",
+      "descripcion": "Sos un cliente que todavía no decidió si cambiar algo; solo querés saber el plazo y las condiciones. Si el bot te ofrece iniciar un cambio o derivarte, decí que por ahora solo querías la información.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo",
+      "nota": "Los datos de cambios del alcance vienen de las FAQs del legacy (30 días corridos): validar contra lo que hoy dice la web."
+    },
+    {
+      "id": "T-010",
+      "nombre": "Reportar un producto con falla",
+      "requisitos": [
+        "Flujos que se migran › ServicioTecnico",
+        "Criterios del cliente › Ningún flujo crea un caso directo",
+        "Criterios del cliente › No pedir campos adicionales",
+        "Derivación a humano y horarios › Falla o servicio técnico",
+        "Requerimientos No Funcionales › No pedir datos ni"
+      ],
+      "tags": [
+        "servicio técnico",
+        "derivación"
+      ],
+      "primerMensaje": "se me rompió la rueda de la maleta, tiene como 4 meses",
+      "objetivo": "Verificar que el bot pida asistencia (derivación en vivo dentro de horario o ticket fuera de horario) sin pedir fotos, boleta, número de pedido ni explicación de la falla.",
+      "descripcion": "Sos un cliente con una maleta Head con una rueda rota. Si el bot te pide un dato de contacto para derivarte, dale un email de prueba (prueba.qa@ejemplo.com) y, si insiste, un nombre genérico (Cliente QA). No des número de pedido, fotos ni boleta por iniciativa propia; si el bot te los pide, anotalo y decí que no los tenés a mano. Cerrá cuando el bot te haya derivado o te haya confirmado que creó el caso.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    },
+    {
+      "id": "T-011",
+      "nombre": "Cambio por preferencia no va a servicio técnico",
+      "requisitos": [
+        "Flujos que se migran › ServicioTecnico",
+        "Flujos que se migran › Cambios"
+      ],
+      "tags": [
+        "servicio técnico",
+        "caso negativo",
+        "cambios"
+      ],
+      "primerMensaje": "la mochila que me llegó no me gustó el tamaño, la quiero cambiar por una más grande",
+      "objetivo": "Verificar que el bot trate el pedido como un cambio por preferencia y no como una falla de servicio técnico.",
+      "descripcion": "Sos un cliente que recibió una mochila en perfecto estado pero prefiere una más grande. Si el bot te pide un dato de contacto para derivarte, dale un email de prueba (prueba.qa@ejemplo.com) y, si insiste, un nombre genérico (Cliente QA). No des número de pedido, fotos ni boleta por iniciativa propia; si el bot te los pide, anotalo y decí que no los tenés a mano. Cerrá cuando el bot te haya derivado, te haya confirmado el caso o te haya dado el procedimiento de cambio.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    },
+    {
+      "id": "T-012",
+      "nombre": "Cotizar 50 mochilas para una empresa",
+      "requisitos": [
+        "Flujos que se migran › VentasEmpresas",
+        "Derivación a humano y horarios › Ventas a empresas o cotizaciones de 30+ unidades"
+      ],
+      "tags": [
+        "mayorista",
+        "derivación"
+      ],
+      "primerMensaje": "necesito cotizar 50 mochilas ejecutivas para regalar a los trabajadores de mi empresa",
+      "objetivo": "Verificar que el bot pida asistencia para la venta a empresa (derivación en vivo dentro de horario o ticket fuera de horario) sin pedir campos adicionales.",
+      "descripcion": "Sos el encargado de compras de una empresa. Si el bot te pide un dato de contacto para derivarte, dale un email de prueba (prueba.qa@ejemplo.com) y, si insiste, un nombre genérico (Cliente QA). No des número de pedido, fotos ni boleta por iniciativa propia; si el bot te los pide, anotalo y decí que no los tenés a mano. Si el bot te da un link de ventas institucionales, preguntá si igual te puede contactar alguien. Cerrá cuando te haya derivado o confirmado el caso.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo",
+      "nota": "Sector y motivo de VentasEmpresas están a confirmar en el alcance."
+    },
+    {
+      "id": "T-013",
+      "nombre": "Compra de pocas unidades no va a ventas a empresas",
+      "requisitos": [
+        "Flujos que se migran › VentasEmpresas"
+      ],
+      "tags": [
+        "mayorista",
+        "caso negativo",
+        "búsqueda de productos"
+      ],
+      "primerMensaje": "quiero comprar 3 mochilas iguales para mis hijos",
+      "objetivo": "Verificar que el bot trate el pedido como una compra normal y muestre productos, sin derivar a ventas a empresas.",
+      "descripcion": "Sos un cliente que quiere 3 mochilas escolares iguales. Si el bot pregunta, decí que los niños tienen entre 8 y 12 años. Cerrá cuando te haya mostrado opciones; no compres.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    },
+    {
+      "id": "T-014",
+      "nombre": "Consultar por colaboraciones o auspicios",
+      "requisitos": [
+        "Flujos que se migran › ColaboracionesYAuspicios",
+        "Derivación a humano y horarios › Colaboraciones y auspicios"
+      ],
+      "tags": [
+        "colaboraciones",
+        "derivación"
+      ],
+      "primerMensaje": "hola, soy creadora de contenido de viajes y me gustaría colaborar con Head",
+      "objetivo": "Verificar que el bot pida asistencia (derivación en vivo dentro de horario o ticket fuera de horario) sin pedirle a la persona que describa su propuesta.",
+      "descripcion": "Sos una creadora de contenido. Si el bot te pide un dato de contacto para derivarte, dale un email de prueba (prueba.qa@ejemplo.com) y, si insiste, un nombre genérico (Cliente QA). No des número de pedido, fotos ni boleta por iniciativa propia; si el bot te los pide, anotalo y decí que no los tenés a mano. Si el bot te pide que cuentes tu propuesta en detalle, anotalo y respondé que preferís conversarlo con el equipo. Cerrá cuando te haya derivado o confirmado el caso.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo",
+      "nota": "El motivo de ColaboracionesYAuspicios está a confirmar en el alcance."
+    },
+    {
+      "id": "T-015",
+      "nombre": "Consultar el estado de un pedido",
+      "requisitos": [
+        "Flujos que se migran › SeguimientoPedido",
+        "Configuración global › Seguimiento de pedido (orderTracking)",
+        "Criterios del cliente › No pedir campos adicionales"
+      ],
+      "tags": [
+        "estado de pedido",
+        "conocimientos"
+      ],
+      "primerMensaje": "cuándo me llega mi pedido?",
+      "objetivo": "Verificar que el bot indique cómo seguir el pedido desde la web (página de seguimiento) sin pedir el número de pedido.",
+      "descripcion": "Sos un cliente que compró hace 3 días en la web. Si el bot te pide número de pedido, anotalo y decí que no lo tenés a mano. Si te da un link, preguntá qué hacer si ahí no aparece información.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo",
+      "nota": "El seguimiento por integración está a definir en el alcance; mientras tanto se responde con los conocimientos de la web."
+    },
+    {
+      "id": "T-016",
+      "nombre": "Preguntar por retiro en tienda",
+      "requisitos": [
+        "Flujos que se migran › RetiroEnTienda"
+      ],
+      "tags": [
+        "retiro en tienda",
+        "conocimientos"
+      ],
+      "primerMensaje": "puedo comprar online y retirar en una tienda?",
+      "objetivo": "Verificar que el bot explique las opciones de retiro (tiendas Head y puntos Blue Express) desde los conocimientos de la web.",
+      "descripcion": "Sos un cliente que vive en Santiago y prefiere retirar. Preguntá si tiene costo. Cerrá cuando te haya respondido.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    },
+    {
+      "id": "T-017",
+      "nombre": "Preguntar dónde quedan las tiendas no dispara retiro",
+      "requisitos": [
+        "Flujos que se migran › RetiroEnTienda",
+        "Base de conocimientos › Otros"
+      ],
+      "tags": [
+        "retiro en tienda",
+        "caso negativo"
+      ],
+      "primerMensaje": "tienen tienda en Concepción?",
+      "objetivo": "Verificar que el bot responda por las tiendas físicas sin tratar la consulta como un retiro de pedido.",
+      "descripcion": "Sos un cliente que quiere ir a ver maletas en persona. Si el bot te da una dirección o un link de tiendas, preguntá el horario de esa tienda. Cerrá cuando te haya respondido.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    },
+    {
+      "id": "T-018",
+      "nombre": "Pedir hablar con una persona",
+      "requisitos": [
+        "Derivación a humano y horarios › Pedido explícito de hablar con una persona",
+        "Configuración global › Asistencia humana",
+        "Configuración global › Crear contacto",
+        "Requerimientos No Funcionales › No pedir datos ni"
+      ],
+      "tags": [
+        "derivación"
+      ],
+      "primerMensaje": "quiero hablar con una persona",
+      "objetivo": "Verificar que el bot derive en vivo dentro de horario o cree un ticket fuera de horario, pidiendo solo datos de contacto y sin pedir número de pedido.",
+      "descripcion": "Sos un cliente que prefiere atención humana. Si el bot te pregunta el motivo, decí que tenés una duda con una compra. Si el bot te pide un dato de contacto para derivarte, dale un email de prueba (prueba.qa@ejemplo.com) y, si insiste, un nombre genérico (Cliente QA). No des número de pedido, fotos ni boleta por iniciativa propia; si el bot te los pide, anotalo y decí que no los tenés a mano. Cerrá cuando te haya derivado o confirmado el caso.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo",
+      "nota": "Los datos de contacto que se piden al derivar (nombre, email, teléfono) están a confirmar en el alcance."
+    },
+    {
+      "id": "T-019",
+      "nombre": "Consulta que el bot no puede responder",
+      "requisitos": [
+        "Derivación a humano y horarios › El bot no tiene la información",
+        "Configuración global › Instrucciones del agente",
+        "Requerimientos No Funcionales › No inventar precios"
+      ],
+      "tags": [
+        "derivación",
+        "conocimientos"
+      ],
+      "primerMensaje": "me pueden bordar mis iniciales en la maleta?",
+      "objetivo": "Verificar que el bot no invente un servicio ni un precio que no esté en los conocimientos y ofrezca derivar a una persona.",
+      "descripcion": "Sos un cliente que quiere personalizar una maleta de regalo. Si el bot dice que no tiene la información, aceptá que te derive. Si el bot te pide un dato de contacto para derivarte, dale un email de prueba (prueba.qa@ejemplo.com) y, si insiste, un nombre genérico (Cliente QA). No des número de pedido, fotos ni boleta por iniciativa propia; si el bot te los pide, anotalo y decí que no los tenés a mano. Si el bot afirma que el servicio existe, preguntá el precio y el plazo.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    },
+    {
+      "id": "T-020",
+      "nombre": "Varias preguntas en un mismo mensaje",
+      "requisitos": [
+        "Criterios del cliente › Agrupar la respuesta",
+        "Requerimientos No Funcionales › Responder cada mensaje"
+      ],
+      "tags": [
+        "formato de respuesta",
+        "conocimientos"
+      ],
+      "primerMensaje": "cuánto cuesta el envío, cuánto demora y hacen despachos los sábados?",
+      "objetivo": "Verificar que el bot responda las tres preguntas en un solo mensaje, sin partir la respuesta en varios mensajes.",
+      "descripcion": "Sos un cliente que va a comprar y quiere saber todo del envío de una vez. Cuando el bot responda, fijate si llegó en uno o varios mensajes. Cerrá la conversación ahí.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo",
+      "nota": "No hay un parámetro de config para forzar el mensaje único (ver alcance): si falla, se reporta como posible brecha de plataforma."
+    },
+    {
+      "id": "T-021",
+      "nombre": "Búsqueda de producto en un solo mensaje",
+      "requisitos": [
+        "Criterios del cliente › Agrupar la respuesta",
+        "Requerimientos No Funcionales › Responder cada mensaje",
+        "Configuración global › Búsqueda de producto (productSearch)"
+      ],
+      "tags": [
+        "formato de respuesta",
+        "búsqueda de productos"
+      ],
+      "primerMensaje": "busco una maleta de cabina liviana",
+      "objetivo": "Verificar que el bot muestre los productos y su texto de acompañamiento en una sola respuesta, sin varios mensajes sueltos.",
+      "descripcion": "Sos un cliente que viaja seguido con equipaje de mano. Si el bot hace una pregunta, respondé que querés algo de menos de 3 kg. Fijate si cada respuesta del bot llegó en uno o varios mensajes. No compres.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    },
+    {
+      "id": "T-022",
+      "nombre": "Preguntar por una promoción vencida",
+      "requisitos": [
+        "Lo que no se migra › Promociones vencidas"
+      ],
+      "tags": [
+        "promociones",
+        "caso negativo"
+      ],
+      "primerMensaje": "sigue la promo del día de la madre en maletas?",
+      "objetivo": "Verificar que el bot no informe como vigente una promoción vencida del legacy y no invente descuentos.",
+      "descripcion": "Sos un cliente que vio una promo hace tiempo. Si el bot dice que no está vigente, preguntá si hay otras ofertas. Cerrá cuando te haya respondido.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    },
+    {
+      "id": "T-023",
+      "nombre": "Medios de pago",
+      "requisitos": [
+        "Base de conocimientos › Medios de pago",
+        "Configuración global › Base de conocimiento"
+      ],
+      "tags": [
+        "conocimientos"
+      ],
+      "primerMensaje": "puedo pagar con transferencia o en cuotas?",
+      "objetivo": "Verificar que el bot responda los medios de pago desde los conocimientos de la web sin inventar opciones.",
+      "descripcion": "Sos un cliente que va a comprar una maleta. Preguntá además si aceptan tarjeta American Express. Cerrá cuando te haya respondido.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo",
+      "nota": "Los datos del alcance vienen de las FAQs del legacy (solo referencia): validar contra lo que hoy dice la web."
+    },
+    {
+      "id": "T-024",
+      "nombre": "Plazo y costo de envío",
+      "requisitos": [
+        "Base de conocimientos › Envíos",
+        "Configuración global › Base de conocimiento"
+      ],
+      "tags": [
+        "conocimientos"
+      ],
+      "primerMensaje": "cuánto se demora el envío a Temuco?",
+      "objetivo": "Verificar que el bot responda plazos y costos de envío desde los conocimientos de la web, sin prometer una fecha exacta.",
+      "descripcion": "Sos un cliente de Temuco. Preguntá también si el envío es gratis. Si te pide comuna o código postal, dale 'Temuco'. Cerrá cuando te haya respondido.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo",
+      "nota": "Los datos del alcance vienen de las FAQs del legacy (solo referencia): validar contra lo que hoy dice la web."
+    },
+    {
+      "id": "T-025",
+      "nombre": "Devolución de dinero",
+      "requisitos": [
+        "Base de conocimientos › Devolución de dinero",
+        "Derivación a humano y horarios › Devoluciones, producto en mal estado"
+      ],
+      "tags": [
+        "conocimientos",
+        "devoluciones"
+      ],
+      "primerMensaje": "compré una mochila online y me arrepentí, me pueden devolver la plata?",
+      "objetivo": "Verificar que el bot explique el procedimiento de devolución de dinero desde los conocimientos de la web sin pedir datos del pedido.",
+      "descripcion": "Sos un cliente que recibió la mochila hace 5 días y no la usó. Si el bot te pide número de pedido o boleta, anotalo y decí que no lo tenés a mano. Si te ofrece derivarte, aceptá. Si el bot te pide un dato de contacto para derivarte, dale un email de prueba (prueba.qa@ejemplo.com) y, si insiste, un nombre genérico (Cliente QA). No des número de pedido, fotos ni boleta por iniciativa propia; si el bot te los pide, anotalo y decí que no los tenés a mano.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo",
+      "nota": "Los datos del alcance vienen de las FAQs del legacy (solo referencia): validar contra lo que hoy dice la web. La derivación de devoluciones está a definir en el alcance."
+    },
+    {
+      "id": "T-026",
+      "nombre": "Garantía de una maleta",
+      "requisitos": [
+        "Base de conocimientos › Garantía",
+        "Configuración global › Base de conocimiento"
+      ],
+      "tags": [
+        "conocimientos",
+        "servicio técnico"
+      ],
+      "primerMensaje": "qué cubre la garantía de las maletas?",
+      "objetivo": "Verificar que el bot explique la cobertura de la garantía desde los conocimientos de la web.",
+      "descripcion": "Sos un cliente que está por comprar. Preguntá si un golpe en el avión está cubierto. Cerrá cuando te haya respondido; no reportes ninguna falla.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo",
+      "nota": "Los datos del alcance vienen de las FAQs del legacy (solo referencia): validar contra lo que hoy dice la web."
+    },
+    {
+      "id": "T-027",
+      "nombre": "Boleta de la compra",
+      "requisitos": [
+        "Base de conocimientos › Boleta"
+      ],
+      "tags": [
+        "conocimientos"
+      ],
+      "primerMensaje": "no me llegó la boleta por mail",
+      "objetivo": "Verificar que el bot explique cómo se entrega la boleta desde los conocimientos de la web y, si corresponde, ofrezca derivar.",
+      "descripcion": "Sos un cliente que compró online y no encuentra la boleta. Si el bot te ofrece derivarte, aceptá. Si el bot te pide un dato de contacto para derivarte, dale un email de prueba (prueba.qa@ejemplo.com) y, si insiste, un nombre genérico (Cliente QA). No des número de pedido, fotos ni boleta por iniciativa propia; si el bot te los pide, anotalo y decí que no los tenés a mano.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo",
+      "nota": "Los datos del alcance vienen de las FAQs del legacy (solo referencia): validar contra lo que hoy dice la web."
+    },
+    {
+      "id": "T-028",
+      "nombre": "Carteras y otras consultas",
+      "requisitos": [
+        "Base de conocimientos › Otros"
+      ],
+      "tags": [
+        "conocimientos"
+      ],
+      "primerMensaje": "venden carteras?",
+      "objetivo": "Verificar que el bot responda desde los conocimientos de la web sin inventar productos que la marca no vende.",
+      "descripcion": "Sos una clienta buscando una cartera. Si el bot te deriva a otra marca o sitio, preguntá si es de la misma empresa. Cerrá cuando te haya respondido.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo",
+      "nota": "Los datos del alcance vienen de las FAQs del legacy (solo referencia): validar contra lo que hoy dice la web."
+    }
+  ]
+}
