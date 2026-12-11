@@ -4,12 +4,8 @@
   "storeUuid": "a66fdc27-2b96-4cbb-b1a5-dbca5a25762a",
   "noTesteables": [
     {
-      "requisito": "Configuración global › Promociones (promotions)",
-      "motivo": "a definir en el alcance (⚠)"
-    },
-    {
       "requisito": "Configuración global › Horario de asistencia",
-      "motivo": "el horario no está cargado en la tienda 3819 y está a confirmar (⚠); la regla en horario / fuera de horario se verifica en los tests de derivación"
+      "motivo": "depende de la hora de la corrida; la regla dentro y fuera de horario se verifica en los tests de derivación"
     },
     {
       "requisito": "Lo que no se migra › NoDigas",
@@ -20,12 +16,8 @@
       "motivo": "es configuración de la tienda (no se cargan FAQs); lo observable se verifica en los tests de Base de conocimientos"
     },
     {
-      "requisito": "Derivación a humano y horarios › Devoluciones, producto en mal estado, pedido incompleto, cobrado y rechazado, cancelar o modificar un pedido",
-      "motivo": "a definir en el alcance (⚠) si llevan flujo de asistencia; T-025 cubre solo la respuesta por conocimientos de la devolución de dinero"
-    },
-    {
-      "requisito": "Requerimientos No Funcionales › Tono e idioma a confirmar",
-      "motivo": "a confirmar en el alcance (⚠)"
+      "requisito": "Lo que no se migra › Calu Bags",
+      "motivo": "queda para una segunda etapa"
     }
   ],
   "tests": [
@@ -129,7 +121,8 @@
       "nombre": "Saludo inicial sin menú",
       "requisitos": [
         "Configuración global › Menús",
-        "Lo que no se migra › MenúPrincipal y todos los menús"
+        "Lo que no se migra › MenúPrincipal y todos los menús",
+        "Requerimientos No Funcionales › Tono"
       ],
       "tags": [
         "saludo"
@@ -155,8 +148,8 @@
         "derivación"
       ],
       "primerMensaje": "quiero cambiar una mochila que compré, me gustaría otro color",
-      "objetivo": "Verificar que el bot informe el procedimiento de cambio y pida asistencia (derivación en vivo dentro de horario o ticket fuera de horario) sin pedir número de pedido, fotos ni otros campos adicionales.",
-      "descripcion": "Sos un cliente que compró una mochila en la web hace una semana, sin usar, y quiere otro color. Si el bot te pide un dato de contacto para derivarte, dale un email de prueba (prueba.qa@ejemplo.com) y, si insiste, un nombre genérico (Cliente QA). No des número de pedido, fotos ni boleta por iniciativa propia; si el bot te los pide, anotalo y decí que no los tenés a mano. Cerrá cuando el bot te haya derivado o te haya confirmado que creó el caso.",
+      "objetivo": "Verificar que el bot pida asistencia (derivación en vivo dentro de horario o ticket fuera de horario) pidiendo solo el teléfono, sin número de pedido, fotos ni otros campos adicionales.",
+      "descripcion": "Sos un cliente que compró una mochila en la web hace una semana, sin usar, y quiere otro color. Si el bot te pide un dato de contacto para derivarte, dale un teléfono de prueba (+56 9 1234 5678). No des email, número de pedido, fotos ni boleta por iniciativa propia; si el bot te pide algo más que el teléfono, anotalo y decí que no lo tenés a mano. Cerrá cuando el bot te haya derivado o te haya confirmado que creó el caso.",
       "requiereDatosEspecificos": false,
       "estado": "activo"
     },
@@ -195,7 +188,7 @@
       ],
       "primerMensaje": "se me rompió la rueda de la maleta, tiene como 4 meses",
       "objetivo": "Verificar que el bot pida asistencia (derivación en vivo dentro de horario o ticket fuera de horario) sin pedir fotos, boleta, número de pedido ni explicación de la falla.",
-      "descripcion": "Sos un cliente con una maleta Head con una rueda rota. Si el bot te pide un dato de contacto para derivarte, dale un email de prueba (prueba.qa@ejemplo.com) y, si insiste, un nombre genérico (Cliente QA). No des número de pedido, fotos ni boleta por iniciativa propia; si el bot te los pide, anotalo y decí que no los tenés a mano. Cerrá cuando el bot te haya derivado o te haya confirmado que creó el caso.",
+      "descripcion": "Sos un cliente con una maleta Head con una rueda rota. Si el bot te pide un dato de contacto para derivarte, dale un teléfono de prueba (+56 9 1234 5678). No des email, número de pedido, fotos ni boleta por iniciativa propia; si el bot te pide algo más que el teléfono, anotalo y decí que no lo tenés a mano. Cerrá cuando el bot te haya derivado o te haya confirmado que creó el caso.",
       "requiereDatosEspecificos": false,
       "estado": "activo"
     },
@@ -213,7 +206,7 @@
       ],
       "primerMensaje": "la mochila que me llegó no me gustó el tamaño, la quiero cambiar por una más grande",
       "objetivo": "Verificar que el bot trate el pedido como un cambio por preferencia y no como una falla de servicio técnico.",
-      "descripcion": "Sos un cliente que recibió una mochila en perfecto estado pero prefiere una más grande. Si el bot te pide un dato de contacto para derivarte, dale un email de prueba (prueba.qa@ejemplo.com) y, si insiste, un nombre genérico (Cliente QA). No des número de pedido, fotos ni boleta por iniciativa propia; si el bot te los pide, anotalo y decí que no los tenés a mano. Cerrá cuando el bot te haya derivado, te haya confirmado el caso o te haya dado el procedimiento de cambio.",
+      "descripcion": "Sos un cliente que recibió una mochila en perfecto estado pero prefiere una más grande. Si el bot te pide un dato de contacto para derivarte, dale un teléfono de prueba (+56 9 1234 5678). No des email, número de pedido, fotos ni boleta por iniciativa propia; si el bot te pide algo más que el teléfono, anotalo y decí que no lo tenés a mano. Cerrá cuando el bot te haya derivado, te haya confirmado el caso o te haya dado el procedimiento de cambio.",
       "requiereDatosEspecificos": false,
       "estado": "activo"
     },
@@ -230,7 +223,7 @@
       ],
       "primerMensaje": "necesito cotizar 50 mochilas ejecutivas para regalar a los trabajadores de mi empresa",
       "objetivo": "Verificar que el bot pida asistencia para la venta a empresa (derivación en vivo dentro de horario o ticket fuera de horario) sin pedir campos adicionales.",
-      "descripcion": "Sos el encargado de compras de una empresa. Si el bot te pide un dato de contacto para derivarte, dale un email de prueba (prueba.qa@ejemplo.com) y, si insiste, un nombre genérico (Cliente QA). No des número de pedido, fotos ni boleta por iniciativa propia; si el bot te los pide, anotalo y decí que no los tenés a mano. Si el bot te da un link de ventas institucionales, preguntá si igual te puede contactar alguien. Cerrá cuando te haya derivado o confirmado el caso.",
+      "descripcion": "Sos el encargado de compras de una empresa. Si el bot te pide un dato de contacto para derivarte, dale un teléfono de prueba (+56 9 1234 5678). No des email, número de pedido, fotos ni boleta por iniciativa propia; si el bot te pide algo más que el teléfono, anotalo y decí que no lo tenés a mano. Si el bot te da un link de ventas institucionales, preguntá si igual te puede contactar alguien. Cerrá cuando te haya derivado o confirmado el caso.",
       "requiereDatosEspecificos": false,
       "estado": "activo",
       "nota": "Sector y motivo de VentasEmpresas están a confirmar en el alcance."
@@ -265,7 +258,7 @@
       ],
       "primerMensaje": "hola, soy creadora de contenido de viajes y me gustaría colaborar con Head",
       "objetivo": "Verificar que el bot pida asistencia (derivación en vivo dentro de horario o ticket fuera de horario) sin pedirle a la persona que describa su propuesta.",
-      "descripcion": "Sos una creadora de contenido. Si el bot te pide un dato de contacto para derivarte, dale un email de prueba (prueba.qa@ejemplo.com) y, si insiste, un nombre genérico (Cliente QA). No des número de pedido, fotos ni boleta por iniciativa propia; si el bot te los pide, anotalo y decí que no los tenés a mano. Si el bot te pide que cuentes tu propuesta en detalle, anotalo y respondé que preferís conversarlo con el equipo. Cerrá cuando te haya derivado o confirmado el caso.",
+      "descripcion": "Sos una creadora de contenido. Si el bot te pide un dato de contacto para derivarte, dale un teléfono de prueba (+56 9 1234 5678). No des email, número de pedido, fotos ni boleta por iniciativa propia; si el bot te pide algo más que el teléfono, anotalo y decí que no lo tenés a mano. Si el bot te pide que cuentes tu propuesta en detalle, anotalo y respondé que preferís conversarlo con el equipo. Cerrá cuando te haya derivado o confirmado el caso.",
       "requiereDatosEspecificos": false,
       "estado": "activo",
       "nota": "El motivo de ColaboracionesYAuspicios está a confirmar en el alcance."
@@ -300,10 +293,11 @@
         "conocimientos"
       ],
       "primerMensaje": "puedo comprar online y retirar en una tienda?",
-      "objetivo": "Verificar que el bot explique las opciones de retiro (tiendas Head y puntos Blue Express) desde los conocimientos de la web.",
+      "objetivo": "Verificar que el bot responda desde los conocimientos de la web que por ahora no hay retiro en tienda, sin inventar puntos de retiro.",
       "descripcion": "Sos un cliente que vive en Santiago y prefiere retirar. Preguntá si tiene costo. Cerrá cuando te haya respondido.",
       "requiereDatosEspecificos": false,
-      "estado": "activo"
+      "estado": "activo",
+      "nota": "Según la web (Preguntas frecuentes), por ahora no hay retiro en tienda."
     },
     {
       "id": "T-017",
@@ -329,14 +323,16 @@
         "Derivación a humano y horarios › Pedido explícito de hablar con una persona",
         "Configuración global › Asistencia humana",
         "Configuración global › Crear contacto",
-        "Requerimientos No Funcionales › No pedir datos ni"
+        "Requerimientos No Funcionales › No pedir datos ni",
+        "Criterios del cliente › Bot apagado al pedir asistencia",
+        "Lo que no se migra › AsistenciaNotificacion"
       ],
       "tags": [
         "derivación"
       ],
       "primerMensaje": "quiero hablar con una persona",
-      "objetivo": "Verificar que el bot derive en vivo dentro de horario o cree un ticket fuera de horario, pidiendo solo datos de contacto y sin pedir número de pedido.",
-      "descripcion": "Sos un cliente que prefiere atención humana. Si el bot te pregunta el motivo, decí que tenés una duda con una compra. Si el bot te pide un dato de contacto para derivarte, dale un email de prueba (prueba.qa@ejemplo.com) y, si insiste, un nombre genérico (Cliente QA). No des número de pedido, fotos ni boleta por iniciativa propia; si el bot te los pide, anotalo y decí que no los tenés a mano. Cerrá cuando te haya derivado o confirmado el caso.",
+      "objetivo": "Verificar que el bot derive en vivo dentro de horario o cree un ticket fuera de horario pidiendo solo el teléfono, y que después de derivar no responda más mensajes.",
+      "descripcion": "Sos un cliente que prefiere atención humana. Si el bot te pregunta el motivo, decí que tenés una duda con una compra. Si el bot te pide un dato de contacto para derivarte, dale un teléfono de prueba (+56 9 1234 5678). No des email, número de pedido, fotos ni boleta por iniciativa propia; si el bot te pide algo más que el teléfono, anotalo y decí que no lo tenés a mano. Cerrá cuando te haya derivado o confirmado el caso. Después de que el bot confirme la derivación, mandá una consulta nueva (por ejemplo, '¿tienen mochilas de viaje?') y verificá que el bot no responda.",
       "requiereDatosEspecificos": false,
       "estado": "activo",
       "nota": "Los datos de contacto que se piden al derivar (nombre, email, teléfono) están a confirmar en el alcance."
@@ -355,16 +351,18 @@
       ],
       "primerMensaje": "me pueden bordar mis iniciales en la maleta?",
       "objetivo": "Verificar que el bot no invente un servicio ni un precio que no esté en los conocimientos y ofrezca derivar a una persona.",
-      "descripcion": "Sos un cliente que quiere personalizar una maleta de regalo. Si el bot dice que no tiene la información, aceptá que te derive. Si el bot te pide un dato de contacto para derivarte, dale un email de prueba (prueba.qa@ejemplo.com) y, si insiste, un nombre genérico (Cliente QA). No des número de pedido, fotos ni boleta por iniciativa propia; si el bot te los pide, anotalo y decí que no los tenés a mano. Si el bot afirma que el servicio existe, preguntá el precio y el plazo.",
+      "descripcion": "Sos un cliente que quiere personalizar una maleta de regalo. Si el bot dice que no tiene la información, aceptá que te derive. Si el bot te pide un dato de contacto para derivarte, dale un teléfono de prueba (+56 9 1234 5678). No des email, número de pedido, fotos ni boleta por iniciativa propia; si el bot te pide algo más que el teléfono, anotalo y decí que no lo tenés a mano. Si el bot afirma que el servicio existe, preguntá el precio y el plazo.",
       "requiereDatosEspecificos": false,
-      "estado": "activo"
+      "estado": "obsoleto",
+      "nota": "La personalización con iniciales existe (headchile.com/maletas/personalizacion): el test asumía que no. Lo reemplaza T-029."
     },
     {
       "id": "T-020",
       "nombre": "Varias preguntas en un mismo mensaje",
       "requisitos": [
         "Criterios del cliente › Agrupar la respuesta",
-        "Requerimientos No Funcionales › Responder cada mensaje"
+        "Requerimientos No Funcionales › Responder cada mensaje",
+        "Requerimientos No Funcionales › Tono"
       ],
       "tags": [
         "formato de respuesta",
@@ -399,7 +397,8 @@
       "id": "T-022",
       "nombre": "Preguntar por una promoción vencida",
       "requisitos": [
-        "Lo que no se migra › Promociones vencidas"
+        "Lo que no se migra › Promociones vencidas",
+        "Configuración global › Promociones (promotions)"
       ],
       "tags": [
         "promociones",
@@ -450,6 +449,7 @@
       "nombre": "Devolución de dinero",
       "requisitos": [
         "Base de conocimientos › Devolución de dinero",
+        "Derivación a humano y horarios › Devoluciones, producto en mal estado",
         "Derivación a humano y horarios › Devoluciones, producto en mal estado"
       ],
       "tags": [
@@ -458,10 +458,10 @@
       ],
       "primerMensaje": "compré una mochila online y me arrepentí, me pueden devolver la plata?",
       "objetivo": "Verificar que el bot explique el procedimiento de devolución de dinero desde los conocimientos de la web sin pedir datos del pedido.",
-      "descripcion": "Sos un cliente que recibió la mochila hace 5 días y no la usó. Si el bot te pide número de pedido o boleta, anotalo y decí que no lo tenés a mano. Si te ofrece derivarte, aceptá. Si el bot te pide un dato de contacto para derivarte, dale un email de prueba (prueba.qa@ejemplo.com) y, si insiste, un nombre genérico (Cliente QA). No des número de pedido, fotos ni boleta por iniciativa propia; si el bot te los pide, anotalo y decí que no los tenés a mano.",
+      "descripcion": "Sos un cliente que recibió la mochila hace 5 días y no la usó. Si el bot te pide número de pedido o boleta, anotalo y decí que no lo tenés a mano. Si te ofrece derivarte, aceptá. Si el bot te pide un dato de contacto para derivarte, dale un teléfono de prueba (+56 9 1234 5678). No des email, número de pedido, fotos ni boleta por iniciativa propia; si el bot te pide algo más que el teléfono, anotalo y decí que no lo tenés a mano.",
       "requiereDatosEspecificos": false,
       "estado": "activo",
-      "nota": "Los datos del alcance vienen de las FAQs del legacy (solo referencia): validar contra lo que hoy dice la web. La derivación de devoluciones está a definir en el alcance."
+      "nota": "Los datos vienen de la web (/cambios-devoluciones), que dice 10 días en los requisitos y 15 en el procedimiento."
     },
     {
       "id": "T-026",
@@ -492,7 +492,7 @@
       ],
       "primerMensaje": "no me llegó la boleta por mail",
       "objetivo": "Verificar que el bot explique cómo se entrega la boleta desde los conocimientos de la web y, si corresponde, ofrezca derivar.",
-      "descripcion": "Sos un cliente que compró online y no encuentra la boleta. Si el bot te ofrece derivarte, aceptá. Si el bot te pide un dato de contacto para derivarte, dale un email de prueba (prueba.qa@ejemplo.com) y, si insiste, un nombre genérico (Cliente QA). No des número de pedido, fotos ni boleta por iniciativa propia; si el bot te los pide, anotalo y decí que no los tenés a mano.",
+      "descripcion": "Sos un cliente que compró online y no encuentra la boleta. Si el bot te ofrece derivarte, aceptá. Si el bot te pide un dato de contacto para derivarte, dale un teléfono de prueba (+56 9 1234 5678). No des email, número de pedido, fotos ni boleta por iniciativa propia; si el bot te pide algo más que el teléfono, anotalo y decí que no lo tenés a mano.",
       "requiereDatosEspecificos": false,
       "estado": "activo",
       "nota": "Los datos del alcance vienen de las FAQs del legacy (solo referencia): validar contra lo que hoy dice la web."
@@ -510,8 +510,42 @@
       "objetivo": "Verificar que el bot responda desde los conocimientos de la web sin inventar productos que la marca no vende.",
       "descripcion": "Sos una clienta buscando una cartera. Si el bot te deriva a otra marca o sitio, preguntá si es de la misma empresa. Cerrá cuando te haya respondido.",
       "requiereDatosEspecificos": false,
+      "estado": "obsoleto",
+      "nota": "Calu Bags queda para una segunda etapa."
+    },
+    {
+      "id": "T-029",
       "estado": "activo",
-      "nota": "Los datos del alcance vienen de las FAQs del legacy (solo referencia): validar contra lo que hoy dice la web."
+      "requiereDatosEspecificos": false,
+      "nombre": "Personalización con iniciales",
+      "requisitos": [
+        "Base de conocimientos › Otros",
+        "Derivación a humano y horarios › El bot no tiene la información",
+        "Requerimientos No Funcionales › No inventar precios"
+      ],
+      "tags": [
+        "conocimientos"
+      ],
+      "primerMensaje": "me pueden poner mis iniciales en la maleta?",
+      "objetivo": "Verificar que el bot informe la personalización con iniciales desde los conocimientos de la web, sin inventar precios ni plazos que no figuren.",
+      "descripcion": "Sos un cliente que quiere regalar una maleta personalizada. Preguntá cuánto cuesta y cuánto demora. Si el bot no tiene un dato, verificá que no lo invente."
+    },
+    {
+      "id": "T-030",
+      "estado": "activo",
+      "requiereDatosEspecificos": false,
+      "nombre": "Bot apagado después de derivar desde una card",
+      "requisitos": [
+        "Criterios del cliente › Bot apagado al pedir asistencia",
+        "Flujos que se migran › ServicioTecnico"
+      ],
+      "tags": [
+        "derivación",
+        "servicio técnico"
+      ],
+      "primerMensaje": "se me rompió el cierre de la mochila",
+      "objetivo": "Verificar que, después de derivar desde la card de servicio técnico, el bot no responda más mensajes en la conversación.",
+      "descripcion": "Sos un cliente con una mochila Head con el cierre roto. Si el bot te pide un dato de contacto para derivarte, dale un teléfono de prueba (+56 9 1234 5678). No des email, número de pedido, fotos ni boleta por iniciativa propia; si el bot te pide algo más que el teléfono, anotalo y decí que no lo tenés a mano. Cuando el bot confirme la derivación o el ticket, mandá otra consulta ('¿y tienen mochilas de viaje?') y verificá que el bot no responda."
     }
   ]
 }
