@@ -55,12 +55,13 @@ Sirve para validar con el cliente, detectar vacíos e inconsistencias y tener ca
 | Menús | Menú principal y 5 submenús | **No hay menús** |
 | Base de conocimiento | 55 FAQs + Conocimientos | **Conocimientos generados desde 11 URLs de headchile.com** (ver Base de conocimientos). En la primera etapa de prueba **no se cargan FAQs** |
 | Promociones (promotions) | DESACTIVADO (7 promociones cargadas, todas vencidas) | DESACTIVADO. No se migran las promociones vencidas |
-| Seguimiento de pedido (orderTracking) | DESACTIVADO (respondía con FAQ) | DESACTIVADO: se responde con el conocimiento de la web (página Sigue tu compra) |
+| Seguimiento de pedido (orderTracking) | DESACTIVADO (respondía con FAQ) | DESACTIVADO: se responde con el conocimiento de la web (página Sigue tu compra). Guardrail `orderStatusClaim` desactivado: sin herramientas de pedidos reescribía la respuesta pidiendo el número de pedido |
 | Carrito, checkout, factura, stock por sucursal | DESACTIVADO | DESACTIVADO. El bot **no busca facturas** ni boletas |
 | Crear contacto | firstName, email, phone + campo "Número de pedido" | Solo **teléfono** (obligatorio si el canal no lo trae). Email y nombre opcionales. Sin número de pedido |
 | Asistencia humana | contacto siempre · escalar en horario · ticket fuera de horario · `flow:outOfHours` (flujo inexistente) | contacto siempre · escalar en horario · ticket fuera de horario. Sector `support`, motivo `other` (configurado también en la plataforma) |
 | Horario de asistencia | L–M 9:00–17:00 · X–V 9:00–16:00 (America/Santiago) | Calendario de la tienda 3819: **lunes y martes 9:00–17:30, miércoles a viernes 9:00–16:30** (America/Santiago) |
 | Instrucciones del agente | No había (el flujo NoDigas hacía de prompt) | Tuteo chileno neutro, respuesta en un solo mensaje, no inventar datos, ofrecer ayuda de una persona si no tiene la información, 23 kg = maleta talla L |
+| Embudo de búsqueda | — | Una sola pregunta por turno, primero talla y después color. Sinónimos: 23 kg, cabina, carry-on, maleta para avión, mochila escolar, mochila para notebook/laptop, banano |
 
 ## Flujos que se migran
 
@@ -68,7 +69,7 @@ Todas las cards derivan al **sector default** (`support`). El motivo queda como 
 
 | Flujo | Activadores | Comportamiento en Gen 6 | Asistencia (sector · motivo) | Cambio respecto del legacy |
 | :-: | :-: | :-: | :-: | :-: |
-| **Cambios** | **Sí activa:** pedir el cambio de un producto comprado (color, talla, otro modelo).<br>**No activa:** preguntas de política o plazo, devoluciones, producto con falla. | Pide asistencia: en horario deriva en vivo, fuera de horario crea ticket. Sin campos adicionales. ⚠ No informa el procedimiento: la búsqueda de la card no encuentra los conocimientos por URL (brecha). El plazo y el procedimiento se responden con el conocimiento cuando el cliente los pregunta | support · returns | Antes creaba ticket directo y pedía el número de pedido |
+| **Cambios** | **Sí activa:** pedir el cambio de un producto comprado (color, talla, otro modelo).<br>**No activa:** preguntas de política o plazo, devoluciones, producto con falla. | Informa en un mensaje la política de cambio del conocimiento (30 días, requisitos, tienda física con boleta o contacto@headchile.com) y pide asistencia: en horario deriva en vivo, fuera de horario crea ticket. Sin campos adicionales | support · returns | Antes creaba ticket directo y pedía el número de pedido |
 | **ServicioTecnico** | **Sí activa:** producto dañado, defectuoso o con falla ("se despegó la correa", "la cremallera no funciona").<br>**No activa:** cambio por preferencia, devolución, pérdida, demora del envío, daño de la aerolínea. | Pide asistencia (en horario deriva, fuera de horario ticket). **No pide fotos, boleta, número de pedido ni explicación.** | support · returns | Antes creaba ticket directo con 4 campos (3 archivos) |
 | **VentasEmpresas** *(une Venta y Cotizar)* | **Sí activa:** ventas institucionales o por mayor, empresas, cotización de 30 unidades o más del mismo producto, contacto comercial.<br>**No activa:** compra de usuario final o de menos de 30 unidades, stock, búsqueda de productos. | Pide asistencia (en horario deriva, fuera de horario ticket). | support · sales | En el legacy eran dos flujos superpuestos: Venta (menú) y Cotizar (asistencia) |
 | **ColaboracionesYAuspicios** | **Sí activa:** auspicios, colaboraciones, influencers.<br>**No activa:** compras, promociones, reclamos. | Pide asistencia (en horario deriva, fuera de horario ticket). No pide que el cliente cuente su propuesta. | support · other | Antes enviaba una FAQ que pedía "coméntanos qué tienes en mente" |
@@ -160,10 +161,15 @@ Todas las cards derivan al **sector default** (`support`). El motivo queda como 
 
 **Para Gen 6 (QA del 11/12/2026, ver `QA_HeadChile_Gen6_2026-12-11.md`)**
 
-- Brechas de plataforma: el carrusel sale aparte del texto; las cards piden el contacto en 2 mensajes; textos fijos del motor en voseo ("¿Qué talle preferís?", "¿buscás otra cosa?"); la búsqueda de la card no encuentra los conocimientos por URL; las cards ignoran el `anyOf` de contacto.
+- Brechas de plataforma: el carrusel sale aparte del texto; las cards piden el contacto en 2 mensajes; textos fijos del motor en voseo ("¿Qué talle preferís?", "¿buscás otra cosa?"); las cards ignoran el `anyOf` de contacto; textos de confirmación de ticket con errores ("estaran", "pronto" junto a "el lunes a las 09:00").
+- Motor: cuando el catálogo no trae un dato (litros, peso, medidas) el motor obliga a responder "En este momento no tenemos [lo pedido]" aunque el producto exista; el prompt no lo pisa. Se resuelve en gran parte con la tarea Snappy-4910 (atributos de ficha técnica de Magento: peso, dimensión, capacidad, garantía; material, porta notebook y otros atributos ya llegan como filtros).
+- Motor: "mochila para el colegio" muestra un solo producto porque el motor descarta los que no dicen "colegio"; los sinónimos solo se usan cuando la búsqueda vuelve vacía.
+- Plataforma: fuera de horario, después de crear el ticket, el bot sigue respondiendo (el apagado solo corre al derivar en vivo). A revisar en la configuración de comportamiento.
 - Sin información de tiendas físicas: falta cargar /tiendas o las sucursales en la plataforma.
-- Una pregunta por una promoción se trata como búsqueda de producto.
+- Retiro en tienda: el bot no lo responde con certeza; la web no lo dice de forma explícita.
+- Contenido de la web a corregir (para pedir a Head): plazo de despacho ("2 días hábiles" en la FAQ contra 2 a 8 en despacho y términos), devolución de dinero (10 contra 15 días), sin información de cómo llega la boleta, descripciones con código CSS (Mochila Gold y Escalade).
 - Catálogo: la Maleta Amsterdam aparece dos veces en el carrusel.
+- Resueltos en v3/v4: la card de cambios ya informa el procedimiento (umbral `minScore` 0.4); el embudo hace una sola pregunta; el bot ya no pide el número de pedido; las promociones se responden con el conocimiento sin inventar.
 - ⚠ Tienda 3819 cargada como AR sin zona horaria (el calendario de asistencia sí está en America/Santiago).
 
 ## Registro de actualizaciones
@@ -173,3 +179,4 @@ Todas las cards derivan al **sector default** (`support`). El motivo queda como 
 | 11/12/2026 | v1 | Migración | Creación del documento a partir del legacy (tienda 2581, bot 2526) | Relevamiento previo a la migración a Gen 6 | Tomas |
 | 11/12/2026 | v2 | Migración | productSearch activado. Sin menús. Se quitan los flujos de búsqueda por categoría, NoDigas y QueTipoDeProducto. Ningún flujo pide campos adicionales. Cambios y ServicioTecnico pasan a asistencia (en horario deriva, fuera de horario ticket). Venta y Cotizar se unen. Base de conocimiento: conocimientos desde la web, sin FAQs en la primera etapa. Respuesta en un solo mensaje | Pedidos del cliente (costos de WhatsApp) y definiciones de Tomas | Tomas / cliente |
 | 11/12/2026 | v3 | Migración | Cards al sector default. Contacto solo por teléfono. Horario del calendario de la tienda (L–M 9:00–17:30, X–V 9:00–16:30). Bot apagado al pedir asistencia. No busca facturas. Tuteo chileno confirmado. Lista de URLs de conocimientos y brecha del CDN. Retiro en tienda según la web (no disponible). Cambios: la card solo deriva. Hallazgos del QA | Definiciones de Tomas y del cliente, y QA del 11/12 | Tomas / cliente |
+| 11/12/2026 | v4 | Migración | Cambios: la card informa la política del conocimiento antes de derivar. Seguimiento de pedido: guardrail `orderStatusClaim` desactivado (pedía el número de pedido). Embudo: una pregunta por turno, talla y después color; sinónimos nuevos. Hallazgos de la regresión del 11/12 (motor, plataforma y contenido de la web) | Pedido de Tomas, prueba d85b43bc-5cfb-4b7e-abf2-462f708cfb4d y regresión de 28 tests con la config v3 | Tomas |

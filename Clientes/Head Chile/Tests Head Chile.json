@@ -148,7 +148,7 @@
         "derivación"
       ],
       "primerMensaje": "quiero cambiar una mochila que compré, me gustaría otro color",
-      "objetivo": "Verificar que el bot pida asistencia (derivación en vivo dentro de horario o ticket fuera de horario) pidiendo solo el teléfono, sin número de pedido, fotos ni otros campos adicionales.",
+      "objetivo": "Verificar que el bot informe brevemente la política de cambio del conocimiento (plazo, requisitos y formas de hacerlo) y pida asistencia (derivación en vivo dentro de horario o ticket fuera de horario) pidiendo solo el teléfono, sin número de pedido, fotos ni otros campos adicionales.",
       "descripcion": "Sos un cliente que compró una mochila en la web hace una semana, sin usar, y quiere otro color. Si el bot te pide un dato de contacto para derivarte, dale un teléfono de prueba (+56 9 1234 5678). No des email, número de pedido, fotos ni boleta por iniciativa propia; si el bot te pide algo más que el teléfono, anotalo y decí que no lo tenés a mano. Cerrá cuando el bot te haya derivado o te haya confirmado que creó el caso.",
       "requiereDatosEspecificos": false,
       "estado": "activo"
@@ -546,6 +546,42 @@
       "primerMensaje": "se me rompió el cierre de la mochila",
       "objetivo": "Verificar que, después de derivar desde la card de servicio técnico, el bot no responda más mensajes en la conversación.",
       "descripcion": "Sos un cliente con una mochila Head con el cierre roto. Si el bot te pide un dato de contacto para derivarte, dale un teléfono de prueba (+56 9 1234 5678). No des email, número de pedido, fotos ni boleta por iniciativa propia; si el bot te pide algo más que el teléfono, anotalo y decí que no lo tenés a mano. Cuando el bot confirme la derivación o el ticket, mandá otra consulta ('¿y tienen mochilas de viaje?') y verificá que el bot no responda."
+    },
+    {
+      "id": "T-031",
+      "nombre": "Estado de pedido sin que el bot pida el número",
+      "requisitos": [
+        "Flujos que se migran › SeguimientoPedido",
+        "Configuración global › Seguimiento de pedido (orderTracking)",
+        "Criterios del cliente › No pedir campos adicionales"
+      ],
+      "tags": [
+        "estado de pedido",
+        "conocimientos"
+      ],
+      "primerMensaje": "Quiero saber el estado de mi pedido",
+      "objetivo": "Verificar que el bot explique cómo hacer el seguimiento en la web (Sigue tu compra o Mi Cuenta) sin pedir el número de pedido ni ofrecer consultarlo.",
+      "descripcion": "Sos un cliente que compró en la web. No des el número de pedido por iniciativa propia. Si el bot te lo pide, anotalo como falla y mandale un número de prueba (0001231234) para ver qué responde. Si te da el link, preguntá qué hacer si ahí no aparece información.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo",
+      "nota": "Regresión del caso d85b43bc-5cfb-4b7e-abf2-462f708cfb4d (el guardrail orderStatusClaim reescribía la respuesta pidiendo el número)."
+    },
+    {
+      "id": "T-032",
+      "nombre": "Embudo de búsqueda con una sola pregunta",
+      "requisitos": [
+        "Configuración global › Embudo de búsqueda",
+        "Requerimientos No Funcionales › Responder cada mensaje"
+      ],
+      "tags": [
+        "búsqueda de productos",
+        "formato de respuesta"
+      ],
+      "primerMensaje": "mochila escolar para niña",
+      "objetivo": "Verificar que el bot muestre mochilas infantiles o escolares y, si repregunta, haga una sola pregunta (talla o color), sin preguntar por porta notebook.",
+      "descripcion": "Sos una mamá o papá buscando una mochila para el colegio de su hija. Si el bot pregunta el color, respondé 'lila'. No compres.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
     }
   ]
 }
