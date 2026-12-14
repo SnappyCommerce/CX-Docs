@@ -158,7 +158,7 @@ Lo que la web publica hoy y difiere de las FAQs y Conocimientos cargados. Las FA
 | Empleo | Sin mail | rrhh@wanama.com | Cliente agrega el mail |
 | Cupón de primera compra | No hay FAQ | 10% off en la primera compra, sin condiciones publicadas | Cliente carga la FAQ (ver pendientes) |
 | Medios de pago | Sin detalle de cripto, cupón ni banco | Transferencia BBVA, cupón con 3 días de vigencia, cripto por CoinPayments con 4 h para pagar | Cliente actualiza la FAQ |
-| Promociones (Conocimiento) | 2 promociones no vigentes | 3 y 6 cuotas sin interés con Visa, Mastercard y Amex argentinas; 6 cuotas desde $200.000 y 12 desde $600.000 (Vigentes). La meta y el banner dicen otros montos ($190.000) | Cliente carga las promociones vigentes con fechas en Snappy |
+| Promociones (Conocimiento) | 2 promociones no vigentes | 3 y 6 cuotas sin interés con Visa, Mastercard y Amex argentinas; 6 cuotas desde $200.000 y 12 desde $600.000 (Vigentes). La meta descripción dice 3 y 6 cuotas desde $190.000 | Cliente carga las promociones vigentes con fechas en Snappy |
 | Locales (Conocimiento `internal_branches`) | 26 | 23 | Cliente actualiza el Conocimiento (ver abajo) |
 | Locales pick-up (FAQ) | FAQ de John L. Cook con 5 locales + FAQ de locales de Wanama | 6 pick-up propios + 2 locales amigos de Wanama | Cliente reemplaza las dos FAQs por una con la lista de la web |
 
