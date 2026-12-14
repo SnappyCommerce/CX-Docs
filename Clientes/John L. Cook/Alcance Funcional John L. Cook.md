@@ -26,7 +26,7 @@ Sirve para validar con el cliente, detectar vacíos e inconsistencias y tener ca
 | Bot | "John L. Cook" (3197) | — |
 | Web | https://shop.johnlcook.com.ar/ | — |
 | Email | contacto@johnlcook.com (tienda). En la web: posventa@johnlcook.com.ar (cambios, devoluciones, Factura A, cripto y consultas generales) y transferencias@johnlcook.com (comprobantes) | — |
-| WhatsApp | Web: +54 9 11 2859-8702 (pie y FAQs). La sección "Chateá con nosotros" de /contacto enlaza otro número: 11 5041-6667 ⚠ | — |
+| WhatsApp con bot | +54 9 11 2859-8702 (confirmado por Tomas; es el de la web). La sección "Chateá con nosotros" de /contacto enlaza otro número (11 5041-6667) | — |
 | País / zona horaria | AR · America/Argentina/Buenos_Aires | — |
 | Idioma / moneda | es · es-AR · ARS | — |
 | Canales con bot | Web y WhatsApp (sin canales botless) | — |
@@ -42,9 +42,8 @@ Sirve para validar con el cliente, detectar vacíos e inconsistencias y tener ca
 - Pagos: crédito, débito, transferencia (BBVA), cupón de pago (Pago Fácil, Rapipago, Bapropagos, vigencia 3 días), saldo Mercado Pago, cripto por CoinPayments (4 h para pagar) y Oh! GiftCard.
 - Cambios: 30 días corridos (online), por posventa@johnlcook.com.ar con asunto "Cambio + nº de pedido"; primer cambio gratis. Devoluciones: 10 días, asunto "Devolución + nº de pedido", sin reintegro del envío; reintegro por el mismo medio en ~72 h hábiles (7 a 10 días hábiles en el banco).
 - No se modifican pedidos confirmados; la cancelación se pide por los canales de contacto.
-- Contacto: WhatsApp +54 9 11 2859-8702, formulario /contacto/new. Atención de lunes a viernes de 9 a 17. Newsletter o login: (011) 5606-5031. CV: rrhh@wanama.com. Mayoristas y franquicias: formulario en https://shop.johnlcook.com.ar/franquicias.
+- Contacto: WhatsApp +54 9 11 2859-8702, formulario /contacto/new. Atención (según la web) de lunes a viernes de 9 a 17; el horario que vale para el bot es el del calendario (ver Horario de asistencia). Newsletter o login: (011) 5606-5031. CV: rrhh@wanama.com. Mayoristas y franquicias: formulario en https://shop.johnlcook.com.ar/franquicias.
 - El centro de ayuda cook.zendesk.com ya no existe (redirige a la página de Zendesk de centro cerrado).
-- 10% off en la primera compra (la web no detalla condiciones; no hay FAQ que lo cubra).
 
 # Requerimientos Funcionales
 
@@ -99,16 +98,16 @@ Sirve para validar con el cliente, detectar vacíos e inconsistencias y tener ca
 | Pedido explícito de hablar con un humano (texto libre) | ⚠ Sin flujo | — |
 | Factura que no llegó, cancelación, problemas para pagar | ⚠ Sin flujo. La FAQ de factura dice que el bot va a pedir email y número de pedido, pero una FAQ no deriva | — |
 
-**Horario de asistencia:** la tienda tiene asignado el calendario **"Calendario" (id 11, compartido con el team Wanama, America/Buenos_Aires)**, que manda sobre el horario semanal de la tienda:
+**Horario de asistencia:** la tienda tiene asignado el calendario **"Calendario" (id 11, compartido con el team Wanama, America/Buenos_Aires)**, que manda sobre el horario semanal de la tienda. **Definición (Tomas, 14/12/2026): el calendario de la tienda es la fuente de verdad del horario de atención.**
 
 | Fuente | Horario |
 | :-: | :-: |
-| Calendario 11 (vigente) | Lunes a viernes 8:00–17:00 · sábado 9:00–12:00 · sin feriados cargados |
+| **Calendario 11 (fuente de verdad)** | Lunes a viernes 8:00–17:00 · sábado 9:00–12:00 · sin feriados cargados |
 | Horario semanal de la tienda (ignorado mientras haya calendario) | Lunes a viernes 8:00–18:00 · sábado 9:00–18:00 |
 | FAQ "¿Cuáles son los horarios de atención al cliente?" | Lunes a viernes 9:00–18:00 |
 | Web (/contacto) | Lunes a viernes 9:00–17:00 |
 
-⚠ Cuatro horarios distintos. La web publica lunes a viernes de 9 a 17: falta confirmar si ese es el horario en que hay agentes para derivar (calendario).
+El horario semanal de la tienda, la FAQ y la web no coinciden con el calendario. El cliente actualiza la FAQ de horario de atención con el horario del calendario: lunes a viernes de 8 a 17 y sábados de 9 a 12.
 
 ## Base de conocimientos
 
@@ -127,7 +126,7 @@ Sirve para validar con el cliente, detectar vacíos e inconsistencias y tener ca
 | Cambios y devoluciones | En local con el producto en perfecto estado y packaging. Online dentro de 30 días corridos por ⚠ atencionweb@wanama.com o WhatsApp. Misma prenda, otra prenda o cupón de crédito (6 meses). Primer cambio gratis. Reembolso con tarjeta en ~30 días. Cambio por falla: 10 a 15 días. |
 | Pedido incorrecto o con falla | "Te vamos a tomar unos datos y un representante se comunicará". |
 | Factura | Llega por mail al confirmar la compra. Si no llegó, "te voy a solicitar un email y el número de pedido". |
-| Cupones | Códigos en mayúscula en el checkout. ⚠ No hay FAQ del 10% de primera compra que muestra la web. |
+| Cupones | Códigos en mayúscula en el checkout. ⚠ Como el bot no informa cupones, el cliente desactiva esta FAQ ("¿Qué son los códigos o cupones promocionales?"). |
 | Gift cards | Oh! GiftCard (link de compra, 180 días, una por compra online, no acumula promos; locales habilitados: Aguirre, Remeros, Pinamar, Cariló, Paseo del Jockey, Patio Olmos) y giftcards propias solo online. |
 | Locales pick-up | Dos FAQs: **"LOCALES PARA PICKUP STORE WANAMA"** (9 locales de Wanama) y "LOCALES PARA PICKUP STORE - JOHN L. COOK" (5 locales). |
 | Otros | Mayoristas: ⚠ link a https://www.wanama.com/franquicias. Empleo: "envianos un correo con tu CV" ⚠ sin mail. Horario de atención (ver contradicción arriba). |
@@ -143,7 +142,7 @@ Lo que la web publica hoy y difiere de las FAQs y Conocimientos cargados. Las FA
 
 | Tema | FAQ / Conocimiento cargado | Web | Acción |
 | :-: | :-: | :-: | :-: |
-| Horario de atención | L–V 9 a 18 | L–V 9 a 17 | Cliente actualiza la FAQ |
+| Horario de atención | L–V 9 a 18 | L–V 9 a 17 | Cliente actualiza la FAQ con el horario del calendario (L–V 8 a 17, sáb 9 a 12), que es la fuente de verdad |
 | Envío gratis | $120.000 (FAQ); "según mínimo de compra" (FAQ de envíos) | $120.000 (banner y Vigentes). La meta descripción dice $100.000 | Queda $120.000. La meta de la web la corrige el cliente |
 | Same Day | CABA y GBA antes de las 11:30 + Next Day después de las 11 | Solo CABA, compras aprobadas antes de las 11:30. No hay Next Day | Cliente actualiza la FAQ de envíos |
 | Transportes | Andreani (y "Webpack" en recepción) | Andreani y Saires a domicilio (72 h hábiles) | Cliente actualiza las FAQs de envíos y recepción |
@@ -156,7 +155,6 @@ Lo que la web publica hoy y difiere de las FAQs y Conocimientos cargados. Las FA
 | Pedido incorrecto o con falla | "Te vamos a tomar unos datos" | posventa@johnlcook.com.ar | Cliente reescribe la FAQ sin pedir datos |
 | Mayoristas | https://www.wanama.com/franquicias | https://shop.johnlcook.com.ar/franquicias (formulario) | Cliente reemplaza el link |
 | Empleo | Sin mail | rrhh@wanama.com | Cliente agrega el mail |
-| Cupón de primera compra | No hay FAQ | 10% off en la primera compra, sin condiciones publicadas | Cliente carga la FAQ (ver pendientes) |
 | Medios de pago | Sin detalle de cripto, cupón ni banco | Transferencia BBVA, cupón con 3 días de vigencia, cripto por CoinPayments con 4 h para pagar | Cliente actualiza la FAQ |
 | Promociones (Conocimiento) | 2 promociones no vigentes | 3 y 6 cuotas sin interés con Visa, Mastercard y Amex argentinas; 6 cuotas desde $200.000 y 12 desde $600.000 (Vigentes). La meta descripción dice 3 y 6 cuotas desde $190.000 | Cliente carga las promociones vigentes con fechas en Snappy |
 | Locales (Conocimiento `internal_branches`) | 26 | 23 | Cliente actualiza el Conocimiento (ver abajo) |
@@ -184,12 +182,12 @@ Base: `aiEngineConfig_Wanama_Gen6_v4_prod` (11 flow cards, igual al vigente en p
 
 | Ítem en Wanama Gen 6 | Qué se replica | Ajuste para John L. Cook |
 | :-: | :-: | :-: |
-| Prompt del sistema | Misma estructura (cómo responde, qué no hace, alcance) | Marca, web (shop.johnlcook.com.ar) y alcance de John L. Cook. Se saca la regla de Wanama Kids. Los locales amigos de Wanama (Devoto y Galerías Pacífico) se presentan como en la web: solo para retirar compras online |
+| Prompt del sistema | Misma estructura (cómo responde, qué no hace, alcance) | Marca, web (shop.johnlcook.com.ar) y alcance de John L. Cook. Se sacan la regla de Wanama Kids y el cupón de bienvenida del alcance: el bot no informa cupones. Los locales amigos de Wanama (Devoto y Galerías Pacífico) se presentan como en la web: solo para retirar compras online |
 | Dialecto, tono, emojis, objetivo | rioplatense · friendly · medium · both | Igual |
 | Funnel | apparel · showAndAsk · sin oferta de carrito | Igual |
 | Herramientas apagadas | Carrito, checkout, crear orden, factura, iniciar devolución, cancelar, stock por local, aviso de stock, listado de pedidos | Igual |
 | Datos de contacto | Nombre, email y teléfono obligatorios para contacto, ticket y derivación | **Cambia** respecto del legacy (hoy pide email y nombre) |
-| Asistencia | Contacto siempre · escala en horario · ticket fuera de horario · sector `support` · motivo `other` | Igual. Horario según el calendario de la tienda (⚠ a confirmar) |
+| Asistencia | Contacto siempre · escala en horario · ticket fuera de horario · sector `support` · motivo `other` | Igual. Horario: el calendario de la tienda (L–V 8 a 17, sáb 9 a 12) |
 | Promociones y sucursales | formattingPrompt de promos y sucursales, radio 20 km, sin productos sin stock | Igual. ⚠ Promociones sin vigentes hoy |
 | Guardrail promotionClaim | Apagado | Igual |
 | Fallback | "No tengo información sobre eso. Si querés, te pongo en contacto con una persona del equipo." | Igual |
@@ -203,7 +201,7 @@ Base: `aiEngineConfig_Wanama_Gen6_v4_prod` (11 flow cards, igual al vigente en p
 | estadoCambioDevolucion | Deriva (PostVenta) + n° de pedido + contacto | No existe | ✅ Nuevo, no depende de datos del cliente |
 | stockEnSucursal | Deriva (questionsBefore) + contacto | StockEnSucursal (sin motivo) | ✅ Se replica, suma motivo y contacto |
 | factura | Deriva (billing) + contacto | No existe (solo FAQ) | ✅ Nuevo. ⚠ La FAQ de factura pide datos: el cliente la reescribe con el procedimiento de la web (Factura A por posventa@johnlcook.com.ar) |
-| cuponDeBienvenida | Responde FAQ | No existe | ⚠ **Bloqueado:** falta la FAQ del 10% de primera compra y sus condiciones |
+| cuponDeBienvenida | Responde FAQ | No existe | ❌ No se migra (definición de Tomas: no se informa nada de cupones) |
 | wanamaKids | Responde FAQ | No aplica | ❌ No se migra (es de Wanama) |
 | modificarPedido | Responde FAQ | FAQ "¿Puedo modificar mi pedido?" (9462ea15) | ⚠ **Bloqueado hasta que el cliente complete la FAQ.** Según la web: un pedido confirmado no se modifica y la cancelación se pide por los canales de contacto |
 | cancelarPedido | Deriva (cancelOrder) + contacto | No existe (opción de menú sin acción) | ✅ Nuevo. Coincide con la web (la cancelación se gestiona por contacto) |
@@ -222,14 +220,13 @@ Base: `aiEngineConfig_Wanama_Gen6_v4_prod` (11 flow cards, igual al vigente en p
 **Configuración**
 
 - **No hay tienda Gen 6 de testeo** para John L. Cook: hay que crearla (y configurar integraciones, calendario y FAQs) antes de cargar el config.
-- **Cuatro horarios de atención distintos** (calendario, horario semanal, FAQ y web).
-- **El calendario es compartido con Wanama:** si John L. Cook tiene otro horario, necesita un calendario propio.
+- **Horario:** el calendario de la tienda es la fuente de verdad (L–V 8 a 17, sáb 9 a 12). La FAQ de horario la actualiza el cliente. El calendario es compartido con Wanama: si cambia, cambia para las dos marcas.
 - **StockEnSucursal** deriva sin motivo de ticket.
 - **Menús:** 17 opciones sin acción y submenús sin enlace desde el menú principal.
 - **Sin flujo** para el pedido explícito de hablar con un humano, factura, cancelación o problemas para pagar.
 - **Promociones:** las 2 cargadas no están vigentes.
 - **Plataforma de e-commerce** no informada en la base (la web sugiere POW): confirmar que el catálogo y la consulta de pedidos funcionan por micro-integrations, como en Wanama.
-- **Dos WhatsApp en la web:** +54 9 11 2859-8702 (pie y FAQs) y 11 5041-6667 ("Chateá con nosotros").
+- **WhatsApp:** el bot va en +54 9 11 2859-8702. La web también enlaza el 11 5041-6667 en "Chateá con nosotros".
 - **Datos no incluidos:** instrucciones del agente y encuesta.
 
 **FAQs (las corrige el cliente)**
@@ -237,20 +234,25 @@ Base: `aiEngineConfig_Wanama_Gen6_v4_prod` (11 flow cards, igual al vigente en p
 - **Datos de Wanama en FAQs de John L. Cook:** la web confirma que son errores de copia. John L. Cook tiene sus propios canales: posventa@johnlcook.com.ar, transferencias@johnlcook.com y shop.johnlcook.com.ar/franquicias. La FAQ "LOCALES PARA PICKUP STORE WANAMA" sobra. El único dato de Wanama que publica la web es el mail de CV (rrhh@wanama.com).
 - **FAQs que piden datos al cliente:** factura y pedido incorrecto o con falla. Se reescriben con el procedimiento de la web.
 - **FAQs incompletas o desactualizadas:** ver la tabla "FAQs contra la web".
-- **Falta FAQ:** cupón del 10% en la primera compra y devoluciones (plazo de 10 días).
+- **Falta FAQ:** devoluciones (plazo de 10 días).
 - **Contradicciones que siguen abiertas:**
   - Confirmación de compra: 24 h con tarjeta y 72 h con cupón contra "hasta 72 horas hábiles" para todos (la web no lo aclara).
   - Cuotas: la web publica 6 cuotas desde $200.000 (Vigentes) y $190.000 (meta).
   - Locales habilitados para Oh! GiftCard (FAQ) no coinciden con la lista de pick-up de la web.
 
-## Pendientes para Tomas
+## Pendientes
 
-Lo que la web no resuelve:
+**Para Tomas:**
+1. **Plataforma:** ¿la tienda es POW? Hace falta para confirmar que catálogo y pedidos funcionan por micro-integrations.
 
-1. **Horario con agentes para el calendario:** la web publica lunes a viernes de 9 a 17, el calendario vigente (compartido con Wanama) es lunes a viernes de 8 a 17 y sábados de 9 a 12. ¿Cuál se configura en Gen 6?
-2. **Cupón del 10% de primera compra:** ¿cómo se obtiene (código, newsletter, registro o automático) y qué condiciones tiene?
-3. **Promociones vigentes:** ¿hasta cuándo valen las cuotas que publica la web (3 y 6 sin interés; 6 desde $200.000; 12 desde $600.000)?
-4. **Plataforma y canal:** ¿la tienda es POW? ¿Cuál de los dos WhatsApp (2859-8702 o 5041-6667) tiene el bot?
+**Para el cliente:**
+- Cargar en Snappy las promociones vigentes con sus fechas (la web publica 3 y 6 cuotas sin interés, 6 cuotas desde $200.000 y 12 desde $600.000).
+- Actualizar las FAQs y Conocimientos según la tabla "FAQs contra la web".
+
+**Definiciones de Tomas (14/12/2026):**
+- El horario de atención sale del calendario configurado en la tienda.
+- El bot no informa nada de cupones y no lleva la flow card cuponDeBienvenida.
+- El WhatsApp con bot es +54 9 11 2859-8702.
 
 ## Registro de actualizaciones
 
@@ -258,3 +260,4 @@ Lo que la web no resuelve:
 |---|---|---|---|---|---|
 | 14/12/2026 | v1 | Migración | Creación del documento a partir del legacy (tienda 3304, bot 3197) y cruce con Wanama Gen 6 v4_prod. | Relevamiento previo a la migración a Gen 6 con el comportamiento de Wanama | Tomas |
 | 14/12/2026 | v2 | Migración | Datos completados con la web (FAQs, contacto, locales, franquicias): mails propios de posventa y transferencias, horario web, envíos, devoluciones, cuotas, locales. Tabla de FAQs contra la web y pendientes para Tomas. | Completar la información faltante | Tomas |
+| 14/12/2026 | v3 | Migración | Horario: el calendario de la tienda pasa a ser la fuente de verdad. Se sacan los cupones y la flow card cuponDeBienvenida. WhatsApp con bot: +54 9 11 2859-8702. | Definiciones de Tomas | Tomas |
