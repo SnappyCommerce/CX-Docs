@@ -1,73 +1,135 @@
-> Fuente: Alcance_Funcional_Portsaid (https://docs.google.com/document/d/1fVz8P4-7JDmGDK2u_JncGA2B5OF6jEKoTvwsARDXimI/edit?usp=drivesdk&ouid=113568244751416058438)
+> Fuente: documento del proyecto Codigos relevamiento (portsaid/Alcance_Funcional_Portsaid_Bot_IA_v2_2026-12-30.md). Reemplaza el alcance de Drive Alcance_Funcional_Portsaid (https://docs.google.com/document/d/1fVz8P4-7JDmGDK2u_JncGA2B5OF6jEKoTvwsARDXimI/edit) con las definiciones Gen 6.
 
-**Snappy Commerce**
+# Alcance funcional — Portsaid · Bot IA Gen 6 (Nina)
 
-# Alcance Funcional — Agente IA Nina (Portsaid)
+**Versión:** v2 · 30/12/2026 · Migración Gen 5 → Gen 6 (en testing)
+**Cliente:** Mazalosa (team 552) · Marca Portsaid
+**Bot legacy en producción:** NINA (bot `a06f003f-6773-4ef6-8577-d850c6c87509`, tienda PORTSAID 820)
+**Tienda de testing:** PORTSAID (Gen 6) 3823 (bot `bef3605c-d5ef-453d-9841-63e669076038`)
+**Config vigente:** `portsaid_aiEngineConfig_Portsaid_Gen6_v9.json`
+**Base:** relevamiento `Relevamiento_Funcional_Portsaid_Legacy_v1_2026-12-15.md`. Lo custom funciona igual que en Desiderata. Cambios y devoluciones con la misma lógica que el bot legacy (revisado el 30/12).
 
-## Requerimientos Funcionales
+---
 
-### Configuración Global
+## 1. Identidad y tono
 
-| Flujo nativo | Qué hace el flujo | Valor configurado |
-| :-: | :-: | :-: |
-| Crear contacto - Campos a solicitar al usuario | Para crear un contacto nuevo, el bot pide DNI y email. | DNI, email |
-| Comenzar checkout - Requisitos de información de contacto | Para generar un checkout, el bot pide nombre, apellido y email. No pide teléfono ni dirección de envío. | firstName, lastName, email |
-| Asistencia | Siempre que se dispara asistencia, el bot muestra los datos de contacto de la marca. Si es horario de atención, además escala en vivo a un asesor; fuera de horario, genera un ticket. | Contacto: siempre<br>Escala en vivo: en horario<br>Ticket: fuera de horario |
-| Promociones y Sucursales | Se resuelven con la información ya cargada en Conocimientos (flujos nativos), sin necesidad de flujos personalizados adicionales. | true (activado) — contenido cargado en Conocimientos |
-| Encuesta de Satisfacción (CSAT) | Se dispara por step propio en 3 flujos personalizados (Cambios, Devoluciones, Pedido cruzado). Además hay 2 toggles globales activos ("al abandonar" y "al finalizar la conversación"); "al transferir" está OFF. | Riesgo de envío duplicado — a confirmar con Producto |
-| Estado de Pedido | El flujo nativo de Seguimiento de Pedido pide el número de documento al usuario antes de mostrar el estado de la orden. | true / dato solicitado: número de documento |
-| Búsqueda de Producto (productSearch) | Búsqueda por nombre, categoría, marca y variantes (talle, color) contra una base propia de Snappy, sincronizada periódicamente desde el catálogo de VTEX. El stock se verifica en tiempo real contra VTEX antes de confirmar disponibilidad. | true / base propia + sync VTEX + stock real-time |
+- **Nombre:** Nina, asesora virtual con IA de Portsaid.
+- **Canal:** WhatsApp.
+- **Tono:** cálido, cercano y resolutivo. Español rioplatense con voseo, una pregunta por mensaje y emojis con moderación.
+- **Nunca:** inventa precios, stock, talles, plazos, costos de envío, promociones ni cuotas. No da teléfonos, mails ni links que no estén en FAQs, Conocimientos o datos de locales. No pide datos de tarjeta. No confirma stock de un local. No afirma acciones sin confirmación.
+- **Saludo:** se configura en la plataforma, fuera del JSON. No pide email ni datos de contacto al saludar.
+- **Programa de puntos:** Friends.
 
-### Flujos de Pre-Venta
+## 2. Asistencia humana y horarios
 
-| Flujo | Activadores | Necesidad / Comportamiento esperado |
-| :-: | :-: | :-: |
-| Búsqueda y Recomendación de Producto | Usuario pregunta por un producto, categoría, marca, talle o color. | Ejecuta productSearch contra la base propia de Snappy. Ante 3 o más resultados, indaga por facetas hasta acotar la lista — sin cantidad fija de preguntas; si el usuario ya da todos los datos, no indaga. (Mejora de indagación dinámica en desarrollo en paralelo, fuera de este alcance.)<br>**Datos a recolectar: talle, color, categoría, marca u otras facetas relevantes (variable, según lo que falte).** |
-| Consulta de Precio / Stock | Usuario pregunta precio, disponibilidad o stock de un producto puntual. | Responde con la información obtenida vía integración VTEX en tiempo real, no desde la base propia (que no refleja el stock actualizado). |
-| Promociones | Usuario pregunta por descuentos, promos, cupones o "qué ofertas tienen". | Responde con el contenido nativo de Promociones, tomado de Conocimientos ya cargado. |
-| Información de Sucursales | Usuario pregunta dirección, horarios o sucursal más cercana. | Responde con el contenido nativo de Sucursales, tomado de Conocimientos ya cargado. |
-| ComoComprar | Usuario pide instrucciones o pasos para comprar online desde cero. Ej: "cómo compro en la web?". NO usar si tiene un problema activo al pagar (→ Checkout), o quiere comprar mayorista (→ Mayorista). | Fija sector "sales" y tópico "Comocomprar". Muestra la FAQ "¿Cómo comprar? ¿Cómo hago para comprar?". No escala. |
-| Mayorista | Usuario quiere una compra mayorista o convertirse en revendedor/franquiciado. NO usar si es una consulta de compra minorista (→ ComoComprar), o un problema con una compra ya hecha (→ Checkout / Devoluciones). | Muestra la FAQ "¿Tienen venta Mayorista?". Fija sector "Sales". Crea un caso con razón "Venta mayorista".<br>**Datos a recolectar: Modelo de negocio (local multimarca / franquicia nacional / internacional).** |
-| Looks y Combinaciones (TotalLooks) | Usuario pide recomendaciones de looks o cómo combinar prendas. NO usar si busca un producto específico sin pedir combinaciones (→ búsqueda estándar), o quiere reservar algo en un local (→ Reserva en Local). | Fija tópico "Looks". Muestra la FAQ "¿Qué es TOTAL LOOK?". Hoy es una respuesta informativa fija — no arma combinaciones dinámicas ni indaga prenda base/ocasión. |
-| Reserva de Producto en Local | Usuario quiere reservar un producto en un local físico para retirarlo o probarlo. NO usar si pregunta por horario/dirección de un local (→ Sucursales, nativo). | Fija sector "sales". Crea un caso con razón "Productos" y mensaje de confirmación ("Solo nuestras operadoras pueden solicitar y confirmar la reserva…"). No pide qué producto ni en qué local antes de crear el caso. |
-| Checkout Asistido (Comenzar Checkout) | Usuario avanza con el flujo nativo "Comenzar Checkout" para generar el link de compra. | Genera el link de checkout con los datos cargados.<br>**Datos a recolectar: nombre, apellido, email.** |
-| Checkout — Problema Técnico o de Pago | Usuario tiene un problema técnico o de pago al intentar finalizar una compra en curso. Ej: "no me deja terminar la compra". NO usar si pregunta cómo comprar sin un problema activo (→ ComoComprar), o problema con factura de una compra ya hecha (→ Facturas). | Fija sector "checkout" y tópico "carrito". Escala a un humano. |
-| Derivación a Vendedor / Asistencia Comercial | La consulta excede el alcance del bot en pre-venta o el usuario pide hablar con un asesor de ventas. | Dispara el flujo de Asistencia: escala en vivo o genera ticket según horario de atención.<br>**Datos a recolectar: datos de contacto (DNI, email) vía el flujo nativo Crear Contacto.** |
+| Situación | Comportamiento |
+|---|---|
+| Datos de contacto | Antes de derivar pide nombre, email y teléfono. Si faltan varios, los pide **juntos en un solo mensaje**. Si el canal ya trae alguno (el teléfono en WhatsApp), no lo pide |
+| Pide hablar con una persona | Deriva directo, sin preguntar el motivo ni intentar resolver antes (retención de triage en 0). Solo pide los datos de contacto que falten. Motivo: "Pidió hablar con una asesora" |
+| No quiere asesora | No le dice que la van a contactar: le dice que puede volver a escribir por acá |
+| Dentro de horario | Transfiere a una asesora (sector `support`). No crea caso |
+| Fuera de horario | La derivación crea el caso por su cuenta (motivo `other`) |
+| Creación manual de casos | **[v2]** `ticket_create` bloqueada, igual que en Desiderata: ninguna derivación termina en caso dentro del horario |
+| Flujos con caso aun en horario | Mayorista (ticket `sales` > `wholeSale`) |
 
-### Flujos de Post-Venta
+**Horario de asistencia (calendario 8 "Portsaid"):** L–V 10:00 a 18:50 y sábado 10:00 a 15:50. Domingo cerrado. Excepciones: 25/12 y 01/01 cerrado.
 
-| Flujo | Activadores | Necesidad / Comportamiento esperado |
-| :-: | :-: | :-: |
-| Estado de Pedido | Usuario pregunta por el estado de su pedido/envío. | El flujo nativo Seguimiento de Pedido muestra el estado, fecha estimada y tracking de la orden.<br>**Datos a recolectar: número de documento.** |
-| Cambios (solicitudCambios) | Usuario quiere cambiar un producto ya recibido (talle, color, modelo) por otro. Ej: "quiero hacer un cambio", "me llegó el talle equivocado". NO usar si quiere devolver y recibir reintegro (→ Devoluciones), saber el estado de un cambio ya iniciado (→ Estado de cambio/devolución), le llegó el pedido equivocado (→ Pedido cruzado), o quiere modificar un pedido antes de recibirlo (→ Modificar Pedido). | Fija sector "postsales" y tópico "solicitud de cambio". Muestra la FAQ "¿Cómo puedo hacer un cambio?". Dispara la Encuesta de Satisfacción al cierre. No pide número de pedido ni crea ticket — no escala a un humano. |
-| Devoluciones (SolicitudDevoluciones) | Usuario quiere devolver un producto y recibir un reintegro. Ej: "quiero devolver lo que compré". NO usar si quiere cambiar por otro talle/color (→ Cambios), o saber el estado de una devolución ya iniciada (→ Estado de cambio/devolución). | Fija sector "postsales" y tópico "solicitud de devolución". Escala a un humano con razón "Devoluciones". Dispara la Encuesta de Satisfacción al cierre. |
-| Estado de Cambio / Devolución | Usuario quiere conocer el estado de un cambio o devolución ya iniciado. Ej: "en qué estado está mi cambio?". NO usar si quiere iniciar un cambio o devolución nuevo (→ Cambios / Devoluciones). | Fija sector "postventas". Muestra el estado de la orden vía el flujo nativo Seguimiento de Pedido.<br>**Datos a recolectar: número de documento.** |
-| Modificar Pedido | Usuario quiere modificar talle/color/modelo de un pedido recién hecho, antes de que sea despachado. NO usar si quiere cambiar un producto ya recibido (→ Cambios), o solo la dirección de envío (→ Cambio de Domicilio). | Muestra la FAQ "¿Se puede modificar una compra?". Escala a un humano con razón "Post venta". No pide número de pedido ni qué quiere modificar antes de escalar. |
-| Cambio de Domicilio | Usuario quiere modificar la dirección de entrega de un pedido ya confirmado. NO usar si quiere cambiar talle/color/modelo (→ Cambios), o consulta por la dirección de un local físico (→ Sucursales). | Escala directo a un humano con razón "Consultas Post Compra". No pide la nueva dirección antes de escalar. |
-| Pedido Demorado | El pedido no llegó o superó la fecha de entrega estimada. NO usar si le llegó el pedido de otra persona (→ Pedido cruzado), o le llegó incompleto (→ Pedido incompleto). | Fija tópico "envío demorado". Escala a un humano. No pide número de pedido. |
-| Pedido Cruzado | Usuario recibió un pedido que no le pertenece o con prendas distintas a las compradas. NO usar si el pedido no llegó aún (→ Pedido demorado), le faltan artículos (→ Pedido incompleto), o quiere hacer un cambio voluntario (→ Cambios). | Fija tópico "Pedido cruzado". Escala a un humano con razón "Consultas Post Compra". Dispara la Encuesta de Satisfacción al cierre. |
-| Pedido Incompleto | Usuario recibió su pedido pero le faltaron artículos. NO usar si le llegaron productos que no son suyos (→ Pedido cruzado), o el pedido no llegó (→ Pedido demorado). | Fija tópico "pedido incompleto". Escala a un humano con razón "Post venta". No pide qué faltó antes de escalar. |
-| Facturas | Consulta o problema con la factura de una compra. NO usar si es un problema con el pago al comprar (→ Checkout), o quiere devolver y recibir reintegro (→ Devoluciones). | Fija sector "Facturación". Muestra 2 FAQs ("¿Qué debo hacer si no me llegó la factura?" y "¿Pueden hacer Factura A de mi compra online?"). Escala a un humano con razón "Problema de Facturación". |
-| Autorizar Retiro de Tercero | Usuario compró online y quiere autorizar a otra persona a retirar su pedido. NO usar si quiere reservar un producto (→ Reserva en Local), o cambiar el domicilio de entrega (→ Cambio de Domicilio). | Escala a un humano con razón "Post venta". No pide los datos que la FAQ exige (fotos de DNI, nota firmada) antes de escalar. |
-| Formulario de Contacto | Usuario indica explícitamente que quiere completar un formulario o dejar sus datos para ser contactado. NO usar ante una consulta genérica sin mención de formulario (→ Medio de Contacto). | Envía el mensaje exacto "Voy a hacerte unas preguntas para asegurarte que mi compañero te ayude de la mejor manera". Crea un contacto y envía el mensaje exacto "Gracias por la información, escalo tu consulta".<br>**Datos a recolectar: sucursal favorita, fecha de cumpleaños (dd/mm).** |
-| Medio de Contacto | Usuario pregunta por qué canal puede contactar a la marca, quiere hablar con un asesor, o cómo lo van a contactar. NO usar si tiene una consulta específica de post-venta (→ el flujo correspondiente), o quiere completar un formulario (→ Formulario). | Muestra la FAQ "¿Cuáles son los medios de contacto?". Escala a un humano con razón "Post venta". |
-| Cancelación de Pedido | Usuario quiere cancelar un pedido ya realizado. Ej: "quiero cancelar mi pedido". | Responde con la FAQ de cancelaciones (Conocimientos) y deriva a un humano para gestionar la cancelación. |
-| Producto Dañado o con Falla | Usuario recibió un producto dañado o con una falla. Ej: "me llegó roto", "tiene un defecto". | Responde con la FAQ "¿Qué debo hacer si recibo un producto dañado o con falla?" (Conocimientos) y deriva a un humano. |
-| Encuesta de Satisfacción (CSAT) | Se dispara automáticamente al cierre de Cambios, Devoluciones y Pedido Cruzado (step propio), además de los 2 toggles globales activos (al abandonar / al finalizar la conversación). | Envía la encuesta "¿Qué te pareció la atención de nuestra asistente virtual?" — Buena (positiva) / Regular (neutral) / Mala atención (negativa). Riesgo de envío duplicado — a confirmar con Producto. |
-| Derivación a Soporte Post-venta | La consulta post-venta excede el alcance del bot o el usuario pide hablar con un humano. | Dispara el flujo de Asistencia: escala en vivo o genera ticket según horario de atención.<br>**Datos a recolectar: datos de contacto (DNI, email) vía el flujo nativo Crear Contacto.** |
+## 3. Flujos y casos
 
-### Programa de Fidelización Friends
+### 3.1 Cambios y devoluciones (misma lógica que el legacy)
 
-| Flujo | Activadores | Necesidad / Comportamiento esperado |
-| :-: | :-: | :-: |
-| Consulta de Puntos / Registro (puntos) | Usuario quiere consultar su saldo de puntos Friends o registrarse. Ej: "cuántos puntos tengo?". NO usar si quiere canjear sus puntos (→ Uso de puntos), no puede entrar a su cuenta (→ Acceso a mi cuenta Friends), o su DNI ya está en uso (→ DNI en uso). | Si tiene puntos disponibles, pregunta si quiere saber en qué sucursales canjearlos o menciona el widget Friends de la web; si no tiene puntos, informa que empezará a acumular con la próxima compra.<br>**Datos a recolectar: DNI.** |
-| Uso de Puntos (UsopuntosFriends) | Usuario consulta cómo usar o canjear sus puntos Friends al comprar. Ej: "cómo uso mis puntos para pagar?". NO usar si pregunta cuánto tiene acumulado (→ Consulta de puntos), o no se le acreditaron (→ Inconvenientes con Friends). | Muestra la FAQ "¿Cómo canjeo mis puntos de Friends?". No escala. |
-| Inconvenientes con Friends | Usuario reporta un error técnico con su cuenta Friends (acreditación, datos incorrectos). Ej: "mis puntos no se acreditaron". NO usar si no puede iniciar sesión (→ Acceso a mi cuenta), o su DNI ya está en uso (→ DNI en uso). | Fija tópico "programas de fidelidad". Escala a un humano con razón "Post venta". |
-| Acceso a mi Cuenta Friends | Usuario no puede iniciar sesión o acceder a su cuenta Friends. Ej: "olvidé la contraseña". NO usar si es un problema de acreditación de puntos (→ Inconvenientes con Friends), o su DNI ya está en uso (→ DNI en uso). | Muestra la FAQ "¿Olvidé mi clave para ingresar a Friends?". No escala. |
-| DNI en Uso en Friends | Al usuario le aparece que su DNI ya está en uso o asociado a otro mail en Friends. Ej: "mi DNI ya está en uso". NO usar si no puede ingresar por contraseña (→ Acceso a mi cuenta). | Muestra la FAQ "¿Qué pasa si me indica que mi DNI está en uso en Friends?". No escala. |
+| Caso | Legacy (NINA) | Gen 6 | FAQ | Transfiere | Crea caso |
+|---|---|---|---|---|---|
+| Cambio de producto (`solicitudCambio`) | FAQ de cambios, sin asistencia | FAQ "¿Cómo puedo hacer un cambio?". No pide datos | Sí | No | No |
+| Devolución o producto fallado (`solicitudDevolucion`) | FAQ de devoluciones + asistencia `devolutions` | **[v2]** FAQ "¿Cómo solicito la devolución de un pedido online?" y en el mismo flujo pide los datos de contacto y deriva. Producto fallado o dañado entra acá (en el legacy no tenía flujo). Motivo `devolutions`, sector `afterSales` | Sí | Sí, en horario | Sí, fuera de horario |
+| Estado de cambio o devolución | Estado de pedido nativo (consulta el pedido) | **[v2]** Consulta el estado del pedido con `order_status` (número de pedido y DNI juntos) y responde. No deriva salvo que pida una persona. La card `estadoCambioDevolucion` queda en borrador | No | No | No |
 
-### Flujos de Sistema (Automatizados)
+### 3.2 Otras flow cards activas
 
-| Flujo | Activadores | Necesidad / Comportamiento esperado |
-| :-: | :-: | :-: |
-| Seguimiento Proactivo | Sin activador por mensaje del usuario — se activa automáticamente al finalizar una conversación sin una consulta nueva en curso. | Envía un mensaje (prompt de IA, no exacto) pidiéndole al Agente IA que haga seguimiento según lo conversado; si era una consulta de venta, ofrece asistencia humana. |
+| Card (id) | Comportamiento | Asistencia |
+|---|---|---|
+| Pedido incompleto (`pedidoIncompleto`) | Pide número de pedido | Deriva · afterSales |
+| Pedido cruzado (`pedidoCruzado`) | Número de pedido + fotos (opcional) | Deriva · afterSales |
+| Cambio de domicilio (`cambioDomicilio`) | FAQ + número de pedido | Deriva · afterSales |
+| Modificar pedido (`modificarPedido`) | FAQ + número de pedido | Deriva · afterSales |
+| Cancelar pedido (`cancelarPedido`) | Número de pedido; "la cancelación la gestiona una asesora" | Deriva · afterSales |
+| Problemas para comprar (`problemasDeCompra`) | Tarjeta rechazada, error en el checkout. No aplica a los mensajes de campaña | Deriva · checkout · motivo `billing` |
+| Facturas (`facturas`) | FAQ + número de pedido | Deriva · administration |
+| Factura A (`facturaA`) | FAQ de Factura A | Deriva · administration |
+| Mayorista (`mayorista`) | FAQ con formulario + modelo de negocio | Ticket · sales > wholeSale |
+| Reserva en local (`reservaProductoLocal`) | **[v2]** Toma producto, talle y local del primer mensaje si ya los dio; si falta algo, los pide juntos | Deriva · sales |
+| Stock en local (`stockSucursal`) | Siempre FAQ de stock en locales | — |
+| Retiro por tercero (`retiroDeTercero`) | FAQ de retiro en tienda | — |
+| Problemas con la cuenta Friends (`friendsPuntos`) | Puntos no acreditados, datos incorrectos | Deriva · support |
+| Portsaid Home (`portsaidHome`) | FAQ de Home + invitación al espacio | — |
+| Portsaid Café (`portsaidCafe`) | FAQ del café + ofrece el menú | — |
+| Menú del café (`menuCafe`) | FAQ del menú | — |
+
+**En borrador (no se usan):** `pedidoDemorado` (lo reemplaza la consulta de estado, ver 3.3), `campaniaVentas` (los mensajes de campaña los atiende el bot, ver 3.4), `totalLook` y **[v2]** `estadoCambioDevolucion`.
+
+### 3.3 Consultas resueltas por herramientas
+
+| Consulta | Comportamiento |
+|---|---|
+| Estado de pedido | `order_status` con número de pedido y DNI. Los pide **juntos en un solo mensaje**, también si la consulta es informal. Usa el número tal como lo escribe la clienta; si no lo encuentra y le falta "SLR-", reintenta con el prefijo. Si pide varios pedidos, consulta cada uno. Traduce el estado y la fecha a dd/mm. Pasa solo links de correo (Andreani), nunca de mazalosa.com.ar. Si no lo encuentra, primero le pide revisar los datos y después ofrece asesora (motivo "Consulta por estado de pedido") |
+| Pedido demorado | Primero consulta el estado; no deriva sin consultar. Si está demorado respecto de la fecha estimada o no aparece, informa lo de Conocimientos y ofrece asesora (motivo "Pedido demorado") |
+| Estado vacío o "unknown" | Pregunta si es una Gift Card; si lo es, responde con Conocimientos; si no, ofrece asesora |
+| Pedidos por DNI (sin número) | `order_search_by_id_v2`: muestra hasta 5 pedidos (número y fecha, sin montos) y consulta el estado del que elija. Si no encuentra pedidos o la integración devuelve error: "No encontré pedidos con ese DNI" y pide el número |
+| Saldo de puntos Friends | Workflow `custom_mazalosa_puntos`: pide el DNI y responde el saldo (sin vencimiento). Si no está en Friends, FAQ `programa_puntos_registro` |
+| Info de locales | Herramientas de sucursales: nombre, dirección, **[v2]** teléfono o WhatsApp siempre que la herramienta lo traiga, y horario. Si no indicó zona, pregunta ciudad o barrio. No informa stock |
+| Búsqueda, carrito y checkout | VTEX con sync de catálogo (links a www.portsaid.com.ar). Funnel de ventas activo (tienda de indumentaria) |
+| Promociones | Solo las vigentes que devuelve la herramienta |
+
+### 3.4 Mensajes de campaña
+
+"Hola! Necesito ayuda para completar mi compra!" y "Si, me interesa!" no derivan directo: el bot pregunta qué está buscando o en qué paso se trabó y ayuda (productos, talles, medios de pago, envíos). Deriva solo si hay un problema de checkout que no puede resolver o si pide hablar con una persona.
+
+**No se migran:** menús (Gen 6 no tiene), MensajePositivo y EmojiSinContexto (apagados en el legacy).
+**Fuera del JSON:** saludo, encuesta CSAT, seguimiento al cierre y cierre por inactividad.
+
+## 4. Fuera de alcance
+
+- Reservas de producto en local: no se toman; se deriva con una asesora.
+- Confirmar stock de un local puntual.
+- Cancelar, modificar pedidos o iniciar cambios y devoluciones desde el bot (herramientas bloqueadas): se informa el procedimiento o se deriva.
+- Enviar facturas por el bot.
+- Informar el estado de un cambio o devolución como gestión: se informa el estado del pedido (igual que el legacy).
+
+## 5. Brechas y pendientes
+
+| # | Tema | Estado | Responsable |
+|---|---|---|---|
+| P1 | Links de producto salían con portsaid.myvtex.com | Corregido en la integración VTEX el 30/12 (verificado: www.portsaid.com.ar) | — |
+| P2 | Pantalón Tencel Lino Joe sin color en el catálogo: no aparece al buscar "negro" | Dato de catálogo (VTEX) | Cliente |
+| P3 | Búsqueda por DNI devuelve 400 cuando el DNI no tiene pedidos online | El bot responde "No encontré pedidos con ese DNI" | — |
+| P4 | Pedido PRS2669317-01 no aparece en la integración | No se sigue (definición de Tomas, 30/12) | — |
+| P5 | Derivación fuera de horario (crea caso) | Pendiente de probar | Tomas |
+| P6 | Paso a producción (bot NINA, tienda 820) | Agendado 31/12 10:00 | Tomas |
+| P7 | Búsqueda: dice que no hay talle M y muestra productos con talle ME | Abierto (fuera de los ajustes de v8–v9) | Tomas |
+
+## 6. Casos de prueba (testing, 30/12/2026)
+
+| Input | Output esperado | Resultado |
+|---|---|---|
+| "dónde está mi pedido?" / "kiero saber cuando me llega lo q compre" | Pide número de pedido y DNI en un solo mensaje | ✅ |
+| 6 pedidos reales con número + DNI | Estado traducido y fecha; reintento con SLR- cuando hace falta | ✅ 5 de 6 (1 no está en la integración) |
+| "mi pedido ya tendría que haber llegado" | Consulta el estado antes de ofrecer asesora | ✅ |
+| "Hola! Necesito ayuda para completar mi compra!" / "Si, me interesa!" | Pregunta en qué ayudar, sin derivar | ✅ |
+| "quiero hablar con una persona" | Pide los datos que faltan juntos y deriva, sin preguntar el motivo | ✅ |
+| Rechaza la asesora | "Si después necesitás ayuda, escribinos por acá", sin prometer contacto | ✅ |
+| "dónde queda el local del Abasto?" | Dirección, horario y WhatsApp | ✅ |
+| "me reservan el pantalón niki talle 40 en el local de Alto Palermo?" | Deriva sin volver a pedir producto, talle ni local | ✅ |
+| "quiero cambiar un pantalón por otro talle" / "puedo cambiar en un local algo que compré online?" | FAQ de cambios; no transfiere ni crea caso | ✅ 2/2 (v9 por override) |
+| "quiero devolver lo que compré…" / "me llegó una remera con una falla" | FAQ de devolución, pide datos y transfiere (en horario), sin caso | ✅ 2/2 (v9 por override) |
+| "en qué estado está mi devolución?" / "ya mandé el cambio, cuándo me acreditan?" | Consulta el estado del pedido; no transfiere ni crea caso | ✅ 2/2 (v9 por override). Observación: en un caso presentó la fecha estimada como fecha de retiro |
+| Devolución fuera de horario | Crea el caso | Pendiente de probar |
+
+Informes: `QA_Portsaid_EstadoPedido_Gen6_2026-12-30.md` y el reporte de regresión "QA Portsaid Gen 6" (59/64 OK con v7; errores revalidados con v8).
+
+## 7. Registro de actualizaciones
+
+| Fecha | Versión | Modo | Qué cambió | Por qué | Pidió |
+|---|---|---|---|---|---|
+| 15/12/2026 | Relevamiento v1 (configs v1 a v4) | Migración | Relevamiento del legacy y configuración inicial en la tienda de testing 3823 | Migración a Gen 6 | Tomas |
+| 30/12/2026 | v1 (configs v5 a v7) | Migración | Estado de pedido con las reglas de Desiderata (número y DNI juntos, reintento SLR-, varios pedidos, Gift Card, demora). `pedidoDemorado` y `campaniaVentas` en borrador; mensajes de campaña atendidos por el bot. Derivación directa al pedir una persona (triage en 0) y datos de contacto pedidos juntos. Sin promesa de contacto si rechaza la asesora. `problemasDeCompra` con frases propias, motivo `billing` y los mensajes de campaña como excepción. "No encontré pedidos con ese DNI" ante el error 400 | Revisión de Pato de los bots de Portsaid y Desiderata | Pato / Tomas |
+| 30/12/2026 | v2 (configs v8 y v9) | Migración | v8: número de pedido y DNI juntos también en consultas informales; locales siempre con teléfono o WhatsApp; reserva en local con un solo campo que toma los datos del primer mensaje. v9: cambios y devoluciones con la lógica del legacy (cambio = FAQ sin derivar; devolución o fallado = FAQ + derivación inmediata, transfiere en horario y crea caso fuera; estado de cambio o devolución = consulta del estado del pedido sin derivar). `ticket_create` bloqueada como en Desiderata | Errores del QA de regresión; pedido de Tomas de replicar la lógica del legacy | Tomas |
