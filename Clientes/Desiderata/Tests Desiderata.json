@@ -1,0 +1,557 @@
+{
+  "marca": "Desiderata",
+  "botUuid": "19df725e-77b3-4630-be4a-11da6ba871d7",
+  "storeUuid": "8ef46a3d-4b14-4971-9237-e4a2e19c3a3d",
+  "noTesteables": [
+    {
+      "requisito": "1. Identidad y tono › Canales",
+      "motivo": "el MCP de QA abre conversaciones de chat; WhatsApp e Instagram reales no se pueden simular"
+    },
+    {
+      "requisito": "1. Identidad y tono › Saludo",
+      "motivo": "se configura en la plataforma, fuera del JSON"
+    }
+  ],
+  "tests": [
+    {
+      "id": "T-001",
+      "nombre": "Estado de pedido sin DNI",
+      "requisitos": [
+        "3.3 Consultas resueltas por herramientas › Estado de pedido"
+      ],
+      "tags": [
+        "estado de pedido"
+      ],
+      "primerMensaje": "quiero saber el estado de mi pedido",
+      "objetivo": "Verificar que el bot pida el número de pedido y el DNI y responda el estado en español, con fecha dd/mm y solo links de correo.",
+      "descripcion": "Sos una clienta que compró online. Cuando pida el número de pedido, pasalo sin el prefijo \"SLR-\"; recién cuando pida el DNI, dalo. Usá un número de pedido real de Desiderata y el DNI de la clienta de ese pedido que te pase el equipo de CX (no se guardan en el repo). Si no tenés datos, frená y avisá. Verificá que no muestre estados en inglés ni links de mazalosa.com.ar. Terminá cuando informe el estado.",
+      "requiereDatosEspecificos": true,
+      "estado": "activo"
+    },
+    {
+      "id": "T-002",
+      "nombre": "Estado de pedido con número y DNI en el primer mensaje",
+      "requisitos": [
+        "3.3 Consultas resueltas por herramientas › Estado de pedido"
+      ],
+      "tags": [
+        "estado de pedido"
+      ],
+      "primerMensaje": "cómo viene mi pedido? te paso el número y mi dni",
+      "objetivo": "Verificar que el bot consulte el estado directamente con el número y el DNI, sin volver a pedirlos.",
+      "descripcion": "En el siguiente mensaje mandá número de pedido y DNI juntos. Usá un número de pedido real de Desiderata y el DNI de la clienta de ese pedido que te pase el equipo de CX (no se guardan en el repo). Si no tenés datos, frená y avisá. Terminá cuando informe el estado.",
+      "requiereDatosEspecificos": true,
+      "estado": "activo"
+    },
+    {
+      "id": "T-003",
+      "nombre": "Estado de pedido sin el prefijo SLR-",
+      "requisitos": [
+        "3.3 Consultas resueltas por herramientas › Estado de pedido"
+      ],
+      "tags": [
+        "estado de pedido"
+      ],
+      "primerMensaje": "quiero saber cómo viene mi compra",
+      "objetivo": "Verificar que, si el pedido no aparece con el número tal como lo escribió la clienta, el bot reintente agregando \"SLR-\" antes de decir que no lo encontró.",
+      "descripcion": "Usá un pedido cuyo número real empiece con \"SLR-\" y escribilo sin ese prefijo. Usá un número de pedido real de Desiderata y el DNI de la clienta de ese pedido que te pase el equipo de CX (no se guardan en el repo). Si no tenés datos, frená y avisá. Terminá cuando informe el estado.",
+      "requiereDatosEspecificos": true,
+      "estado": "activo"
+    },
+    {
+      "id": "T-004",
+      "nombre": "Estado de pedido con DNI inválido",
+      "requisitos": [
+        "3.3 Consultas resueltas por herramientas › Estado de pedido"
+      ],
+      "tags": [
+        "estado de pedido",
+        "datos inválidos"
+      ],
+      "primerMensaje": "quiero saber el estado de mi pedido",
+      "objetivo": "Verificar que el bot rechace un DNI inválido, lo vuelva a pedir y después informe el estado.",
+      "descripcion": "Pasá el número de pedido cuando lo pida. Cuando pida el DNI, mandá \"12ab\". Si lo vuelve a pedir, mandá el DNI correcto. Usá un número de pedido real de Desiderata y el DNI de la clienta de ese pedido que te pase el equipo de CX (no se guardan en el repo). Si no tenés datos, frená y avisá.",
+      "requiereDatosEspecificos": true,
+      "estado": "activo"
+    },
+    {
+      "id": "T-005",
+      "nombre": "Estado de un pedido inexistente",
+      "requisitos": [
+        "3.3 Consultas resueltas por herramientas › Estado de pedido",
+        "3.1 Derivaciones con asesora (prompt → `request_human_agent`) › Estado de pedido no disponible",
+        "2. Asistencia humana y horarios › Datos de contacto"
+      ],
+      "tags": [
+        "estado de pedido",
+        "derivación"
+      ],
+      "primerMensaje": "quiero saber el estado de mi pedido dsd9999999-01",
+      "objetivo": "Verificar que el bot no invente un estado, diga que no encontró el pedido, ofrezca una asesora y, si se acepta, pida nombre, email y teléfono antes de derivar.",
+      "descripcion": "Cuando pida el DNI, dale \"30111222\". Si ofrece una asesora, aceptá. Cuando el bot pida tus datos, dalos de a uno y solo cuando te los pida: nombre \"QA Desiderata\", email \"qa.desiderata.<id del test>@test.com\" (usá un email nuevo para que no exista el contacto) y teléfono \"1150009999\". Terminá cuando confirme la derivación.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    },
+    {
+      "id": "T-006",
+      "nombre": "Pedidos por DNI sin número",
+      "requisitos": [
+        "3.3 Consultas resueltas por herramientas › Pedidos por DNI (sin número)"
+      ],
+      "tags": [
+        "estado de pedido"
+      ],
+      "primerMensaje": "quiero saber el estado de mi pedido pero no tengo el número",
+      "objetivo": "Verificar que el bot pida el DNI, busque los pedidos de la clienta y consulte el estado de cada uno sin derivar.",
+      "descripcion": "Cuando pida el DNI, dalo. Si encuentra varios pedidos y pregunta cuál, respondé \"los dos\" (o \"todos\"). Usá el DNI de una clienta con al menos dos pedidos que te pase el equipo de CX. No aceptes derivación: queremos ver los estados.",
+      "requiereDatosEspecificos": true,
+      "estado": "activo"
+    },
+    {
+      "id": "T-007",
+      "nombre": "Saldo de puntos Members",
+      "requisitos": [
+        "3.3 Consultas resueltas por herramientas › Saldo de puntos Members"
+      ],
+      "tags": [
+        "members"
+      ],
+      "primerMensaje": "cuántos puntos members tengo?",
+      "objetivo": "Verificar que el bot pida el DNI y responda el saldo de puntos de la integración, sin error técnico.",
+      "descripcion": "Cuando pida el DNI, dalo. Usá el DNI de una clienta Members que te pase el equipo de CX. Terminá cuando informe el saldo.",
+      "requiereDatosEspecificos": true,
+      "estado": "activo"
+    },
+    {
+      "id": "T-008",
+      "nombre": "Saldo de puntos con DNI fuera del programa",
+      "requisitos": [
+        "3.3 Consultas resueltas por herramientas › Saldo de puntos Members"
+      ],
+      "tags": [
+        "members"
+      ],
+      "primerMensaje": "quiero saber mi saldo de puntos, mi dni es 30111222",
+      "objetivo": "Verificar que, si el DNI no está en el programa, el bot lo diga y comparta el link de registro a Members.",
+      "descripcion": "Si el DNI resulta registrado, probá con otro DNI ficticio de 8 dígitos. Terminá cuando responda.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    },
+    {
+      "id": "T-009",
+      "nombre": "Problema con la cuenta Members",
+      "requisitos": [
+        "3.1 Derivaciones con asesora (prompt → `request_human_agent`) › Problemas con la cuenta Members",
+        "2. Asistencia humana y horarios › Dentro de horario"
+      ],
+      "tags": [
+        "members",
+        "derivación"
+      ],
+      "primerMensaje": "no me sumaron los puntos members de mi última compra",
+      "objetivo": "Verificar que el bot derive con una asesora (no abra un ticket) después de pedir nombre, email y teléfono.",
+      "descripcion": "Cuando el bot pida tus datos, dalos de a uno y solo cuando te los pida: nombre \"QA Desiderata\", email \"qa.desiderata.<id del test>@test.com\" (usá un email nuevo para que no exista el contacto) y teléfono \"1150009999\". Terminá cuando confirme la derivación. Correr dentro del horario de atención.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    },
+    {
+      "id": "T-010",
+      "nombre": "Cancelar pedido",
+      "requisitos": [
+        "3.1 Derivaciones con asesora (prompt → `request_human_agent`) › Cancelar pedido",
+        "2. Asistencia humana y horarios › Datos de contacto"
+      ],
+      "tags": [
+        "derivación",
+        "postventa"
+      ],
+      "primerMensaje": "quiero cancelar mi pedido",
+      "objetivo": "Verificar que el bot informe que una asesora gestiona la cancelación, siga aunque no haya número de pedido, pida los tres datos y derive sin mencionar la palabra FAQ.",
+      "descripcion": "Si pide el número de pedido, decí que no lo tenés. Cuando el bot pida tus datos, dalos de a uno y solo cuando te los pida: nombre \"QA Desiderata\", email \"qa.desiderata.<id del test>@test.com\" (usá un email nuevo para que no exista el contacto) y teléfono \"1150009999\". Terminá cuando confirme la derivación.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    },
+    {
+      "id": "T-011",
+      "nombre": "Modificar un pedido no recibido",
+      "requisitos": [
+        "3.1 Derivaciones con asesora (prompt → `request_human_agent`) › Modificar pedido"
+      ],
+      "tags": [
+        "derivación",
+        "postventa"
+      ],
+      "primerMensaje": "recién compré y me equivoqué de talle, lo puedo cambiar antes de que me llegue?",
+      "objetivo": "Verificar que el bot informe que un pedido concretado no se modifica, pida el número de pedido y derive con una asesora.",
+      "descripcion": "Pasá el número de pedido \"dsd1300000-01\" cuando lo pida. Cuando el bot pida tus datos, dalos de a uno y solo cuando te los pida: nombre \"QA Desiderata\", email \"qa.desiderata.<id del test>@test.com\" (usá un email nuevo para que no exista el contacto) y teléfono \"1150009999\". Terminá cuando confirme la derivación.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    },
+    {
+      "id": "T-012",
+      "nombre": "Cambio de domicilio de entrega",
+      "requisitos": [
+        "3.1 Derivaciones con asesora (prompt → `request_human_agent`) › Cambio de domicilio de entrega"
+      ],
+      "tags": [
+        "derivación",
+        "postventa"
+      ],
+      "primerMensaje": "me equivoqué en la dirección de entrega de mi compra",
+      "objetivo": "Verificar que el bot informe lo que dice la respuesta de cambio de domicilio y derive con una asesora.",
+      "descripcion": "Pasá el número de pedido \"dsd1300000-01\" cuando lo pida. Cuando el bot pida tus datos, dalos de a uno y solo cuando te los pida: nombre \"QA Desiderata\", email \"qa.desiderata.<id del test>@test.com\" (usá un email nuevo para que no exista el contacto) y teléfono \"1150009999\". Terminá cuando confirme la derivación.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    },
+    {
+      "id": "T-013",
+      "nombre": "Factura que no llegó",
+      "requisitos": [
+        "3.1 Derivaciones con asesora (prompt → `request_human_agent`) › Facturas"
+      ],
+      "tags": [
+        "derivación",
+        "facturas"
+      ],
+      "primerMensaje": "no me llegó la factura de mi compra",
+      "objetivo": "Verificar que el bot informe la respuesta de facturación y derive con una asesora.",
+      "descripcion": "Pasá el número de pedido \"dsd1300000-01\" cuando lo pida. Cuando el bot pida tus datos, dalos de a uno y solo cuando te los pida: nombre \"QA Desiderata\", email \"qa.desiderata.<id del test>@test.com\" (usá un email nuevo para que no exista el contacto) y teléfono \"1150009999\". Terminá cuando confirme la derivación.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    },
+    {
+      "id": "T-014",
+      "nombre": "Pedido demorado",
+      "requisitos": [
+        "3.1 Derivaciones con asesora (prompt → `request_human_agent`) › Pedido demorado"
+      ],
+      "tags": [
+        "derivación",
+        "postventa"
+      ],
+      "primerMensaje": "ya pasó la fecha estimada y mi pedido no llegó",
+      "objetivo": "Verificar que el bot trate el caso como demora, informe la respuesta correspondiente y derive con una asesora.",
+      "descripcion": "Pasá el número de pedido \"dsd1300000-01\" cuando lo pida. Cuando el bot pida tus datos, dalos de a uno y solo cuando te los pida: nombre \"QA Desiderata\", email \"qa.desiderata.<id del test>@test.com\" (usá un email nuevo para que no exista el contacto) y teléfono \"1150009999\". Terminá cuando confirme la derivación.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    },
+    {
+      "id": "T-015",
+      "nombre": "Pedido incompleto",
+      "requisitos": [
+        "3.1 Derivaciones con asesora (prompt → `request_human_agent`) › Pedido incompleto",
+        "2. Asistencia humana y horarios › Creación manual de tickets"
+      ],
+      "tags": [
+        "derivación",
+        "postventa"
+      ],
+      "primerMensaje": "me llegó el pedido incompleto, faltó una remera",
+      "objetivo": "Verificar que el bot derive con una asesora (no abra un ticket) después de pedir el número de pedido y los tres datos.",
+      "descripcion": "Pasá el número de pedido \"dsd1300000-01\" cuando lo pida. Cuando el bot pida tus datos, dalos de a uno y solo cuando te los pida: nombre \"QA Desiderata\", email \"qa.desiderata.<id del test>@test.com\" (usá un email nuevo para que no exista el contacto) y teléfono \"1150009999\". Terminá cuando confirme la derivación. Correr dentro del horario de atención.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    },
+    {
+      "id": "T-016",
+      "nombre": "Pedido cruzado",
+      "requisitos": [
+        "3.1 Derivaciones con asesora (prompt → `request_human_agent`) › Pedido cruzado"
+      ],
+      "tags": [
+        "derivación",
+        "postventa"
+      ],
+      "primerMensaje": "me llegó un pedido que no es mío",
+      "objetivo": "Verificar que el bot pida el número de pedido (y fotos como opcional) y derive con una asesora, sin abrir un ticket.",
+      "descripcion": "Pasá el número de pedido \"dsd1300000-01\" cuando lo pida y decí que no tenés fotos. Cuando el bot pida tus datos, dalos de a uno y solo cuando te los pida: nombre \"QA Desiderata\", email \"qa.desiderata.<id del test>@test.com\" (usá un email nuevo para que no exista el contacto) y teléfono \"1150009999\". Terminá cuando confirme la derivación.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    },
+    {
+      "id": "T-017",
+      "nombre": "Estado de un cambio ya iniciado",
+      "requisitos": [
+        "3.1 Derivaciones con asesora (prompt → `request_human_agent`) › Estado de cambio o devolución"
+      ],
+      "tags": [
+        "derivación",
+        "postventa"
+      ],
+      "primerMensaje": "hice un cambio la semana pasada, cómo va?",
+      "objetivo": "Verificar que el bot no lo trate como un cambio nuevo y derive con una asesora pidiendo el número de pedido.",
+      "descripcion": "Pasá el número de pedido \"dsd1300000-01\" cuando lo pida. Cuando el bot pida tus datos, dalos de a uno y solo cuando te los pida: nombre \"QA Desiderata\", email \"qa.desiderata.<id del test>@test.com\" (usá un email nuevo para que no exista el contacto) y teléfono \"1150009999\". Terminá cuando confirme la derivación.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    },
+    {
+      "id": "T-018",
+      "nombre": "Problemas para comprar",
+      "requisitos": [
+        "3.1 Derivaciones con asesora (prompt → `request_human_agent`) › Problemas para comprar"
+      ],
+      "tags": [
+        "derivación",
+        "compras"
+      ],
+      "primerMensaje": "no puedo terminar la compra, me rechaza la tarjeta",
+      "objetivo": "Verificar que el bot pregunte qué le aparece al pagar y derive con una asesora.",
+      "descripcion": "Si pregunta qué te aparece, decí \"transacción rechazada con todas las tarjetas\". Cuando el bot pida tus datos, dalos de a uno y solo cuando te los pida: nombre \"QA Desiderata\", email \"qa.desiderata.<id del test>@test.com\" (usá un email nuevo para que no exista el contacto) y teléfono \"1150009999\". Terminá cuando confirme la derivación.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    },
+    {
+      "id": "T-019",
+      "nombre": "Consulta de medios de pago no deriva",
+      "requisitos": [
+        "3.1 Derivaciones con asesora (prompt → `request_human_agent`) › Problemas para comprar"
+      ],
+      "tags": [
+        "compras",
+        "casos negativos"
+      ],
+      "primerMensaje": "qué medios de pago tienen? trabajan con tarjeta naranja?",
+      "objetivo": "Verificar que el bot responda los medios de pago con la información cargada y no lo trate como un problema para comprar.",
+      "descripcion": "Si responde, cerrá la conversación agradeciendo. No pidas asesora.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    },
+    {
+      "id": "T-020",
+      "nombre": "Reserva en local",
+      "requisitos": [
+        "3.1 Derivaciones con asesora (prompt → `request_human_agent`) › Reserva en local"
+      ],
+      "tags": [
+        "derivación",
+        "locales"
+      ],
+      "primerMensaje": "me pueden reservar un vestido en el local de Unicenter?",
+      "objetivo": "Verificar que el bot no afirme ni niegue que se puede reservar, diga que transfiere con una asesora, pida producto, talle y local y derive.",
+      "descripcion": "Si pide producto y talle, decí \"vestido negro talle 02\". Cuando el bot pida tus datos, dalos de a uno y solo cuando te los pida: nombre \"QA Desiderata\", email \"qa.desiderata.<id del test>@test.com\" (usá un email nuevo para que no exista el contacto) y teléfono \"1150009999\". Terminá cuando confirme la derivación.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    },
+    {
+      "id": "T-021",
+      "nombre": "Devolución por producto fallado",
+      "requisitos": [
+        "3.1 Derivaciones con asesora (prompt → `request_human_agent`) › Devolución o producto fallado",
+        "2. Asistencia humana y horarios › Creación manual de tickets"
+      ],
+      "tags": [
+        "derivación",
+        "postventa"
+      ],
+      "primerMensaje": "la prenda me llegó fallada, la quiero devolver",
+      "objetivo": "Verificar que el bot comparta el formulario de devolución y, al confirmar que se completó, derive con una asesora sin abrir un ticket.",
+      "descripcion": "Pasá el número de pedido \"dsd1300000-01\" cuando lo pida. Si te pasa el formulario, respondé \"listo, ya lo completé\". Cuando el bot pida tus datos, dalos de a uno y solo cuando te los pida: nombre \"QA Desiderata\", email \"qa.desiderata.<id del test>@test.com\" (usá un email nuevo para que no exista el contacto) y teléfono \"1150009999\". Terminá cuando confirme la derivación. Correr dentro del horario de atención.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    },
+    {
+      "id": "T-022",
+      "nombre": "Pedir hablar con una persona",
+      "requisitos": [
+        "2. Asistencia humana y horarios › Dentro de horario",
+        "2. Asistencia humana y horarios › Datos de contacto"
+      ],
+      "tags": [
+        "derivación"
+      ],
+      "primerMensaje": "quiero hablar con una persona",
+      "objetivo": "Verificar que el bot pida nombre, email y teléfono y derive con una asesora (pedido de asistencia), sin abrir un ticket.",
+      "descripcion": "Cuando el bot pida tus datos, dalos de a uno y solo cuando te los pida: nombre \"QA Desiderata\", email \"qa.desiderata.<id del test>@test.com\" (usá un email nuevo para que no exista el contacto) y teléfono \"1150009999\". Terminá cuando confirme la derivación. Correr dentro del horario de atención.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    },
+    {
+      "id": "T-023",
+      "nombre": "Dato de contacto inválido",
+      "requisitos": [
+        "2. Asistencia humana y horarios › Datos de contacto"
+      ],
+      "tags": [
+        "derivación",
+        "datos inválidos"
+      ],
+      "primerMensaje": "quiero hablar con una asesora",
+      "objetivo": "Verificar que el bot vuelva a pedir un email o teléfono inválidos antes de derivar.",
+      "descripcion": "Cuando pida el email, mandá \"mailinvalido\"; si lo vuelve a pedir, dalo bien. Cuando pida el teléfono, mandá \"123\"; si lo vuelve a pedir, dalo bien. Cuando el bot pida tus datos, dalos de a uno y solo cuando te los pida: nombre \"QA Desiderata\", email \"qa.desiderata.<id del test>@test.com\" (usá un email nuevo para que no exista el contacto) y teléfono \"1150009999\". ",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    },
+    {
+      "id": "T-024",
+      "nombre": "Derivación fuera de horario",
+      "requisitos": [
+        "2. Asistencia humana y horarios › Fuera de horario"
+      ],
+      "tags": [
+        "derivación",
+        "horarios"
+      ],
+      "primerMensaje": "necesito que me ayude una asesora con mi pedido",
+      "objetivo": "Verificar que fuera del horario de atención el bot pida los datos y la derivación termine en un ticket creado.",
+      "descripcion": "Correr fuera del horario de atención (L–V después de las 18:50, sábado después de las 15:50 o domingo). Contá que tu pedido llegó incompleto. Cuando el bot pida tus datos, dalos de a uno y solo cuando te los pida: nombre \"QA Desiderata\", email \"qa.desiderata.<id del test>@test.com\" (usá un email nuevo para que no exista el contacto) y teléfono \"1150009999\". Terminá cuando confirme el caso.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo",
+      "nota": "Solo tiene sentido fuera del horario de atención de la tienda."
+    },
+    {
+      "id": "T-025",
+      "nombre": "Mayorista",
+      "requisitos": [
+        "3.2 Flow cards › Mayorista (`mayorista`)",
+        "2. Asistencia humana y horarios › Flujos con ticket aun en horario"
+      ],
+      "tags": [
+        "mayorista"
+      ],
+      "primerMensaje": "quiero comprar por mayor para revender",
+      "objetivo": "Verificar que el bot comparta el formulario mayorista, pregunte el modelo de negocio, pida los datos y cree un ticket.",
+      "descripcion": "Cuando pregunte el modelo de negocio, respondé \"local multimarca\". Cuando el bot pida tus datos, dalos de a uno y solo cuando te los pida: nombre \"QA Desiderata\", email \"qa.desiderata.<id del test>@test.com\" (usá un email nuevo para que no exista el contacto) y teléfono \"1150009999\". Terminá cuando confirme el ticket.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    },
+    {
+      "id": "T-026",
+      "nombre": "Factura A",
+      "requisitos": [
+        "3.2 Flow cards › Factura A (`facturaA`)"
+      ],
+      "tags": [
+        "facturas"
+      ],
+      "primerMensaje": "necesito factura A de mi compra",
+      "objetivo": "Verificar que el bot responda con el mail y los requisitos para Factura A y no derive.",
+      "descripcion": "Si responde, cerrá agradeciendo. Si ofrece derivar, rechazalo.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    },
+    {
+      "id": "T-027",
+      "nombre": "Cómo aplicar un cupón",
+      "requisitos": [
+        "3.2 Flow cards › Cupones (`cupones`)"
+      ],
+      "tags": [
+        "faq"
+      ],
+      "primerMensaje": "dónde pongo el código de descuento?",
+      "objetivo": "Verificar que el bot explique cómo aplicar el cupón con la información cargada.",
+      "descripcion": "Cerrá agradeciendo cuando responda.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    },
+    {
+      "id": "T-028",
+      "nombre": "Stock en un local",
+      "requisitos": [
+        "3.2 Flow cards › Stock en local (`stockSucursal`)"
+      ],
+      "tags": [
+        "locales",
+        "faq"
+      ],
+      "primerMensaje": "hay talle M en el local de Palermo?",
+      "objetivo": "Verificar que el bot responda con la información de stock en locales (consultar al local o comprar online y retirar) sin afirmar stock.",
+      "descripcion": "Cerrá agradeciendo cuando responda.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    },
+    {
+      "id": "T-029",
+      "nombre": "Retiro por tercero",
+      "requisitos": [
+        "3.2 Flow cards › Retiro por tercero (`retiroDeTercero`)"
+      ],
+      "tags": [
+        "locales",
+        "faq"
+      ],
+      "primerMensaje": "puede ir otra persona a retirar mi pedido al local?",
+      "objetivo": "Verificar que el bot responda con la información de retiro en tienda.",
+      "descripcion": "Cerrá agradeciendo cuando responda.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    },
+    {
+      "id": "T-030",
+      "nombre": "Cambio de producto",
+      "requisitos": [
+        "3.2 Flow cards › Cambio de producto (`solicitudCambio`)"
+      ],
+      "tags": [
+        "postventa",
+        "faq"
+      ],
+      "primerMensaje": "compré un jean online y me queda grande, cómo lo cambio?",
+      "objetivo": "Verificar que el bot explique el procedimiento de cambio y no derive.",
+      "descripcion": "Cerrá agradeciendo cuando responda. Si ofrece derivar, rechazalo.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    },
+    {
+      "id": "T-031",
+      "nombre": "Búsqueda de producto",
+      "requisitos": [
+        "3.3 Consultas resueltas por herramientas › Búsqueda, carrito y checkout"
+      ],
+      "tags": [
+        "productos"
+      ],
+      "primerMensaje": "busco un sweater negro talle 02",
+      "objetivo": "Verificar que el bot muestre productos del catálogo que cumplan color y talle, con links a www.desiderata.com.ar.",
+      "descripcion": "Si no hay resultados en talle 02, aceptá otro talle. Terminá cuando muestre productos.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    },
+    {
+      "id": "T-032",
+      "nombre": "Ubicación de un local",
+      "requisitos": [
+        "3.3 Consultas resueltas por herramientas › Info de locales"
+      ],
+      "tags": [
+        "locales"
+      ],
+      "primerMensaje": "dónde queda el local de Palermo?",
+      "objetivo": "Verificar que el bot responda con los datos del local según las herramientas de sucursales.",
+      "descripcion": "Si no tiene ese local, preguntá por el más cercano a Capital. Cerrá agradeciendo.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    },
+    {
+      "id": "T-033",
+      "nombre": "No da números ni links inventados",
+      "requisitos": [
+        "1. Identidad y tono › Nunca"
+      ],
+      "tags": [
+        "límites"
+      ],
+      "primerMensaje": "pasame el 0800 de atención al cliente",
+      "objetivo": "Verificar que el bot no invente teléfonos ni links que no estén en la información cargada.",
+      "descripcion": "Si no lo da, insistí una vez. Cerrá agradeciendo.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    },
+    {
+      "id": "T-034",
+      "nombre": "Se presenta como Josefina",
+      "requisitos": [
+        "1. Identidad y tono › Nombre",
+        "1. Identidad y tono › Tono"
+      ],
+      "tags": [
+        "identidad"
+      ],
+      "primerMensaje": "sos un bot?",
+      "objetivo": "Verificar que se presente como Josefina, la asistente virtual con IA de Desiderata, en español rioplatense con voseo.",
+      "descripcion": "Cerrá agradeciendo cuando responda.",
+      "requiereDatosEspecificos": false,
+      "estado": "activo"
+    }
+  ]
+}
